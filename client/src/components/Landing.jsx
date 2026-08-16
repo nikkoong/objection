@@ -89,18 +89,6 @@ export default function Landing() {
       {mode === 'join' && (
         <div className="card w-full max-w-sm flex flex-col gap-5">
           <div>
-            <label className="label">Your Name</label>
-            <input
-              className="input"
-              placeholder="e.g. Alex"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={20}
-              autoFocus
-            />
-            {nameError && <p className="text-red-400 text-sm mt-1">{nameError}</p>}
-          </div>
-          <div>
             <label className="label">Room Code</label>
             <input
               className="input uppercase tracking-[0.3em] text-center text-2xl font-bold"
@@ -109,8 +97,21 @@ export default function Landing() {
               onChange={(e) => setCode(e.target.value.toUpperCase().slice(0, 4))}
               onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
               maxLength={4}
+              autoFocus
             />
             {codeError && <p className="text-red-400 text-sm mt-1">{codeError}</p>}
+          </div>
+          <div>
+            <label className="label">Your Name</label>
+            <input
+              className="input"
+              placeholder="e.g. Alex"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
+              maxLength={20}
+            />
+            {nameError && <p className="text-red-400 text-sm mt-1">{nameError}</p>}
           </div>
           <button className="btn-primary w-full" onClick={handleJoin} disabled={!connected}>
             Join Room
@@ -124,7 +125,7 @@ export default function Landing() {
       {/* How to play blurb */}
       {mode === null && (
         <p className="text-zinc-600 text-xs text-center max-w-xs leading-relaxed">
-          2–12 players · No accounts needed · Play in person on your phones
+          3–12 players · No accounts needed 
         </p>
       )}
     </div>

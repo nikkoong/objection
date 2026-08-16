@@ -35,16 +35,23 @@ function TimerDisplay({ timer }) {
 
 export default function WitnessView() {
   const {
-    roomState, me, activeLawyer, playerId,
+    roomCode, roomState, me, activeLawyer, playerId,
     timerAction, rotateLawyer, endRound,
     sustainObjection, dismissObjection,
   } = useGame();
 
   const [drawer, setDrawer] = useState(null); // null | 'scores' | 'faq'
+  const [codeCopied, setCodeCopied] = useState(false);
+
+  function copyCode() {
+    navigator.clipboard?.writeText(roomCode).catch(() => {});
+    setCodeCopied(true);
+    setTimeout(() => setCodeCopied(false), 1500);
+  }
 
   if (!roomState || !me) return null;
 
-  const { players, scenario, timer, activeLawyerIndex, pendingObjection, witnessCharacter } = roomState;
+  const { players, scenario, timer, activeLawyerIndex, pendingObjection } = roomState;
   const lawyers = players.filter((p) => p.role === 'lawyer');
   const timedOut = timer.remainingSec <= 0;
   const canRotate = !timedOut && !pendingObjection;
@@ -101,7 +108,7 @@ export default function WitnessView() {
             </div>
             {drawer === 'scores' && (
               <>
-                <Scoreboard players={players} highlightId={playerId} />
+                <Scoreboard players={players} highlightId={playerId} winScore={roomState.winScore} />
                 <div className="mt-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">Lawyer Tokens</p>
                   <div className="flex flex-col gap-2">
@@ -147,6 +154,13 @@ export default function WitnessView() {
             <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full font-semibold">Witness</span>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              className="text-xs font-bold px-2 py-1 rounded-lg bg-zinc-800 text-amber-400 tracking-widest active:opacity-70 transition-opacity"
+              onClick={copyCode}
+              title="Copy room code"
+            >
+              {codeCopied ? '✓ Copied' : roomCode}
+            </button>
             <span className="text-xs text-zinc-500">Round {roomState.round}</span>
             <button className="text-zinc-400 text-sm px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700" onClick={() => setDrawer('scores')}>Scores</button>
             <button className="text-zinc-400 text-sm px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700" onClick={() => setDrawer('faq')}>?</button>
@@ -158,14 +172,6 @@ export default function WitnessView() {
           <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Scenario — read aloud</p>
           <p className="text-white font-semibold text-sm leading-snug">{scenario}</p>
         </div>
-
-        {/* Witness character */}
-        {witnessCharacter && (
-          <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl px-4 py-2.5 shrink-0">
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-1">Your Character</p>
-            <p className="text-zinc-400 text-xs leading-relaxed italic">{witnessCharacter}</p>
-          </div>
-        )}
 
         {/* Timer */}
         <div className="bg-zinc-900 border border-zinc-700 rounded-2xl px-4 py-3 shrink-0">
@@ -204,7 +210,7 @@ export default function WitnessView() {
             <p className="text-amber-500 text-xs text-center mt-2">Paused — objection pending</p>
           )}
           {timedOut && (
-            <p className="text-blue-400 text-xs font-semibold text-center mt-2">Time's up — you earned +2 points!</p>
+            <p className="text-zinc-400 text-xs font-semibold text-center mt-2">Time's up — no points this round</p>
           )}
         </div>
 

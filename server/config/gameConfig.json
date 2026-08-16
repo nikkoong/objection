@@ -1,6 +1,6 @@
 {
   "players": {
-    "min": 2,
+    "min": 3,
     "max": 12
   },
   "tokens": {
@@ -23,6 +23,7 @@
   "scoring": {
     "lawyerRevealLawyer": 1,
     "lawyerRevealWitness": 1,
-    "witnessTimerWin": 2
+    "witnessTimerWin": 0,
+    "winScore": 7
   }
 }

@@ -298,9 +298,6 @@ io.on('connection', (socket) => {
     if (!caller || caller.role !== 'lawyer') return;
     if (room.pendingObjection) return;
 
-    const activeLawyer = room.players[room.activeLawyerIndex];
-    if (!activeLawyer || activeLawyer.id !== caller.id) return;
-
     // Award points before endRound so they're included in the broadcast
     gs.awardPoints(code, caller.id, gs.cfg.scoring.lawyerRevealLawyer);
     const witness = room.players.find((p) => p.role === 'witness');
@@ -345,6 +342,22 @@ io.on('connection', (socket) => {
       return;
     }
     broadcastRoom(result.room);
+  });
+
+  // Reset game after a game-over — host only; sends everyone back to landing
+  socket.on('reset-game', ({ code }) => {
+    const room = gs.getRoom(code);
+    if (!room || room.phase !== 'round-end') return;
+    const caller = room.players.find((p) => p.socketId === socket.id);
+    if (!caller || caller.id !== room.hostId) return;
+    if (!room.roundResult?.gameOver) return;
+
+    // Notify all connected players before tearing down the room
+    room.players.forEach((p) => {
+      if (p.socketId) io.to(p.socketId).emit('game-reset');
+    });
+
+    gs.deleteRoom(code);
   });
 
   // Update timer config (host, waiting room only)

@@ -9,12 +9,19 @@ function pad(n) {
 
 export default function LawyerView() {
   const {
-    roomState, me, playerId, isActiveLawyer,
+    roomCode, roomState, me, playerId, isActiveLawyer,
     spendToken, revealTarget,
   } = useGame();
 
   const [drawer, setDrawer] = useState(null); // null | 'scores' | 'faq'
   const [revealConfirm, setRevealConfirm] = useState(false);
+  const [codeCopied, setCodeCopied] = useState(false);
+
+  function copyCode() {
+    navigator.clipboard?.writeText(roomCode).catch(() => {});
+    setCodeCopied(true);
+    setTimeout(() => setCodeCopied(false), 1500);
+  }
 
   if (!roomState || !me) return null;
 
@@ -56,7 +63,7 @@ export default function LawyerView() {
             </div>
             {drawer === 'scores' && (
               <>
-                <Scoreboard players={players} highlightId={playerId} />
+                <Scoreboard players={players} highlightId={playerId} winScore={roomState.winScore} />
                 <div className="mt-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">Your Tokens</p>
                   <div className="flex gap-2">
@@ -87,6 +94,13 @@ export default function LawyerView() {
             </span>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              className="text-xs font-bold px-2 py-1 rounded-lg bg-zinc-800 text-amber-400 tracking-widest active:opacity-70 transition-opacity"
+              onClick={copyCode}
+              title="Copy room code"
+            >
+              {codeCopied ? '✓ Copied' : roomCode}
+            </button>
             <span className="text-xs text-zinc-500">Round {roomState.round}</span>
             <button className="text-zinc-400 text-sm px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700" onClick={() => setDrawer('scores')}>Scores</button>
             <button className="text-zinc-400 text-sm px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700" onClick={() => setDrawer('faq')}>?</button>
@@ -159,32 +173,31 @@ export default function LawyerView() {
             </div>
           </button>
 
-          {/* Reveal target — only shown to active lawyer */}
-          {isActiveLawyer && (
-            <div className="bg-zinc-900 border border-emerald-800 rounded-2xl p-3">
-              {!revealConfirm ? (
-                <button
-                  className="w-full bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-black text-base py-3 rounded-xl transition-all"
-                  onClick={() => setRevealConfirm(true)}
-                >
-                  Reveal Target — I Win!
-                  <div className="text-xs font-normal mt-0.5 opacity-70">Tap if witness triggered your target</div>
-                </button>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  <p className="text-white font-semibold text-sm text-center">Confirm reveal?</p>
-                  <div className="flex gap-2">
-                    <button className="flex-1 bg-emerald-700 active:scale-95 text-white font-bold py-3 rounded-xl transition-all" onClick={revealTarget}>
-                      Yes, Reveal!
-                    </button>
-                    <button className="flex-1 bg-zinc-700 active:scale-95 text-zinc-300 font-bold py-3 rounded-xl transition-all" onClick={() => setRevealConfirm(false)}>
-                      Cancel
-                    </button>
-                  </div>
+          {/* Reveal target — available to ALL lawyers at any time */}
+          <div className="bg-zinc-900 border border-emerald-800 rounded-2xl p-3">
+            {!revealConfirm ? (
+              <button
+                className="w-full bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white font-black text-base py-3 rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                onClick={() => setRevealConfirm(true)}
+                disabled={isOut}
+              >
+                Witness Said My Target — I Win!
+                <div className="text-xs font-normal mt-0.5 opacity-70">Tap if the witness triggered your target</div>
+              </button>
+            ) : (
+              <div className="flex flex-col gap-2">
+                <p className="text-white font-semibold text-sm text-center">Confirm — witness said your target?</p>
+                <div className="flex gap-2">
+                  <button className="flex-1 bg-emerald-700 active:scale-95 text-white font-bold py-3 rounded-xl transition-all" onClick={revealTarget}>
+                    Yes, Reveal!
+                  </button>
+                  <button className="flex-1 bg-zinc-700 active:scale-95 text-zinc-300 font-bold py-3 rounded-xl transition-all" onClick={() => setRevealConfirm(false)}>
+                    Cancel
+                  </button>
                 </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
 
       </div>

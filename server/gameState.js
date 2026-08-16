@@ -1,15 +1,4 @@
 const cfg = require('./config/gameConfig.json');
-const characterTraits = require('./config/characterTraits.json');
-
-function generateWitnessCharacter() {
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  const age = pick(characterTraits.ages);
-  const job = pick(characterTraits.jobs);
-  const workplace = pick(characterTraits.workplaces);
-  const hobby = pick(characterTraits.hobbies);
-  const trait = pick(characterTraits.traits);
-  return `You are ${age} years old, work as a ${job} at ${workplace}. You like to ${hobby} and are ${trait}.`;
-}
 
 // In-memory store of all rooms
 const rooms = new Map();
@@ -45,6 +34,8 @@ function createRoom(hostId, hostName) {
     targets: {}, // { playerId: targetText }
     pendingObjection: null, // { lawyerId, lawyerName } while an objection is awaiting ruling
     lastActivity: Date.now(),
+    usedScenarios: [], // track which scenarios have been played this session
+    departedPlayers: {}, // { nameLower: playerSnapshot } — departed mid-game, can rejoin by name
     players: [
       {
         id: hostId,
@@ -80,21 +71,63 @@ function addPlayer(code, playerId, playerName, socketId) {
   const name = (playerName || '').trim().slice(0, 20);
   if (!name) return { error: 'Name cannot be empty' };
 
-  // Always allow reconnection of a known player regardless of phase
-  const existing = room.players.find((p) => p.id === playerId);
-  if (existing) {
-    // Cancel any pending removal timeout (player reconnected in time)
-    if (existing._reconnectTimeout) {
-      clearTimeout(existing._reconnectTimeout);
-      delete existing._reconnectTimeout;
+  // 1. Reconnect by playerId (same browser/device)
+  const existingById = room.players.find((p) => p.id === playerId);
+  if (existingById) {
+    if (existingById._reconnectTimeout) {
+      clearTimeout(existingById._reconnectTimeout);
+      delete existingById._reconnectTimeout;
     }
-    existing.socketId = socketId;
-    existing.connected = true;
-    existing.name = name; // allow name refresh on reconnect
+    existingById.socketId = socketId;
+    existingById.connected = true;
+    existingById.name = name;
     return { room };
   }
 
-  // New players can only join in waiting phase
+  // 2. Reconnect by username (different device / lost playerId) — allowed at any phase
+  const existingByName = room.players.find(
+    (p) => p.name.toLowerCase() === name.toLowerCase()
+  );
+  if (existingByName) {
+    if (existingByName._reconnectTimeout) {
+      clearTimeout(existingByName._reconnectTimeout);
+      delete existingByName._reconnectTimeout;
+    }
+    const oldId = existingByName.id;
+    // Re-bind to new socket and playerId so targets/scores/tokens follow
+    existingByName.socketId = socketId;
+    existingByName.connected = true;
+    existingByName.id = playerId;
+    // Migrate targets map key if needed
+    if (room.targets && room.targets[oldId] !== undefined) {
+      room.targets[playerId] = room.targets[oldId];
+      delete room.targets[oldId];
+    }
+    // Migrate hostId
+    if (room.hostId === oldId) room.hostId = playerId;
+    return { room };
+  }
+
+  // 3. Restore a player who explicitly left mid-game — matched by name
+  const departedKey = name.toLowerCase();
+  const departed = room.departedPlayers && room.departedPlayers[departedKey];
+  if (departed) {
+    const oldId = departed.id;
+    departed.id = playerId;
+    departed.socketId = socketId;
+    departed.connected = true;
+    delete room.departedPlayers[departedKey];
+    room.players.push(departed);
+    // Migrate targets map key
+    if (room.targets && room.targets[oldId] !== undefined) {
+      room.targets[playerId] = room.targets[oldId];
+      delete room.targets[oldId];
+    }
+    if (room.hostId === oldId) room.hostId = playerId;
+    return { room };
+  }
+
+  // 4. Truly new player — only allowed in waiting phase
   if (room.phase !== 'waiting') return { error: 'Game already in progress' };
   if (room.players.length >= cfg.players.max) {
     return { error: `Room is full (max ${cfg.players.max} players)` };
@@ -112,43 +145,24 @@ function addPlayer(code, playerId, playerName, socketId) {
   return { room };
 }
 
-function removePlayer(code, socketId) {
-  const room = rooms.get(code);
-  if (!room) return null;
-
-  const leaving = room.players.find((p) => p.socketId === socketId);
-  room.players = room.players.filter((p) => p.socketId !== socketId);
-
-  if (room.players.length === 0) {
-    clearTimerInterval(room);
-    rooms.delete(code);
-    return null;
-  }
-
-  // If host left, reassign to first remaining player
-  if (!room.players.find((p) => p.id === room.hostId)) {
-    room.hostId = room.players[0].id;
-  }
-
-  // Keep witnessIndex in bounds
-  if (room.witnessIndex >= room.players.length) {
-    room.witnessIndex = 0;
-  }
-
-  // If the witness disconnected during a game, flag it so the server can react
-  if (leaving && leaving.role === 'witness' && room.phase === 'playing') {
-    room._witnessDisconnected = true;
-  }
-
-  return room;
-}
-
 // Remove a player by their persistent playerId (used after grace-period expires)
 function removePlayerById(code, playerId) {
   const room = rooms.get(code);
   if (!room) return null;
 
   const leaving = room.players.find((p) => p.id === playerId);
+
+  // During an active game, preserve the player's data so they can rejoin by name
+  if (leaving && room.phase !== 'waiting') {
+    room.departedPlayers = room.departedPlayers || {};
+    room.departedPlayers[leaving.name.toLowerCase()] = {
+      ...leaving,
+      socketId: null,
+      connected: false,
+      _reconnectTimeout: undefined,
+    };
+  }
+
   room.players = room.players.filter((p) => p.id !== playerId);
 
   if (room.players.length === 0) {
@@ -208,11 +222,17 @@ function startGame(code, scenarios, targets, timerSec) {
     p.objectionTokens = p.role === 'lawyer' ? tokenCount : 0;
     p.score = p.score || 0;
   });
-  const scenario = scenarios[Math.floor(Math.random() * scenarios.length)];
+  // Pick a scenario not yet used this session; reset pool when all have been used
+  let available = scenarios.filter((s) => !room.usedScenarios.includes(s));
+  if (available.length === 0) {
+    room.usedScenarios = [];
+    available = [...scenarios];
+  }
+  const scenario = available[Math.floor(Math.random() * available.length)];
+  room.usedScenarios.push(scenario);
   room.scenario = scenario;
-  room.witnessCharacter = generateWitnessCharacter();
 
-  // Assign targets to lawyers
+  // Assign targets to lawyers — no duplicates within a round
   const lawyers = room.players.filter((p) => p.role === 'lawyer');
   const shuffledTargets = shuffle(targets);
   room.targets = {};
@@ -229,6 +249,7 @@ function startGame(code, scenarios, targets, timerSec) {
   room.pendingObjection = null;
   room._timerPausedByObjection = false;
   room.roundResult = null;
+  room.departedPlayers = {}; // clear departed roster at start of each round
   room.timer = {
     ...room.timer,
     durationSec: timerDuration,
@@ -277,20 +298,35 @@ function awardPoints(code, playerId, points) {
 function endRound(code, reason, winnerLawyerId) {
   const room = rooms.get(code);
   if (!room) return null;
-  // Guard: only end a round that is currently in progress
   if (room.phase !== 'playing') return null;
   clearTimerInterval(room);
   room.timer.running = false;
   room.phase = 'round-end';
   room._timerPausedByObjection = false;
-  room.pendingObjection = null; // clear any in-flight objection
-  room.roundResult = { reason, winnerLawyerId: winnerLawyerId || null };
+  room.pendingObjection = null;
+
+  // Check if anyone has reached the win score
+  const winScore = cfg.scoring.winScore;
+  const gameWinner = room.players.reduce(
+    (best, p) => (p.score > (best?.score ?? -1) ? p : best),
+    null
+  );
+  const gameOver = winScore > 0 && gameWinner && gameWinner.score >= winScore;
+
+  room.roundResult = {
+    reason,
+    winnerLawyerId: winnerLawyerId || null,
+    gameOver: gameOver ? { winnerId: gameWinner.id } : null,
+  };
   return room;
 }
 
 function nextRound(code, scenarios, targets) {
   const room = rooms.get(code);
   if (!room) return { error: 'Room not found' };
+
+  // Don't start another round if the game has already been won
+  if (room.roundResult?.gameOver) return { error: 'Game over' };
 
   // Rotate witness clockwise
   room.witnessIndex = (room.witnessIndex + 1) % room.players.length;
@@ -354,11 +390,8 @@ function getRoomStateFor(room, playerId) {
       connected: p.connected !== false, // true unless explicitly marked false
     })),
     timer: { ...room.timer },
+    winScore: cfg.scoring.winScore,
     myTarget: room.targets[playerId] || null,
-    // Witness-only character paragraph (MadLibs style background facts)
-    witnessCharacter: room.players.find((p) => p.id === playerId)?.role === 'witness'
-      ? (room.witnessCharacter || null)
-      : null,
     // During round-end, reveal all targets
     allTargets: room.phase === 'round-end' ? room.targets : null,
   };
@@ -386,11 +419,10 @@ function findRoomBySocketId(socketId) {
 }
 
 module.exports = {
-  cfg, // expose so index.js can use scoring values without a separate import
+  cfg,
   createRoom,
   getRoom,
   addPlayer,
-  removePlayer,
   removePlayerById,
   startGame,
   rotateLawyer,
@@ -398,6 +430,10 @@ module.exports = {
   awardPoints,
   endRound,
   nextRound,
+  deleteRoom: (code) => {
+    const room = rooms.get(code);
+    if (room) { clearTimerInterval(room); rooms.delete(code); }
+  },
   setTimer,
   tickTimer,
   clearTimerInterval,

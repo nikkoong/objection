@@ -1,35 +1,49 @@
 import { useGame } from '../context/GameContext';
+import { useState } from 'react';
 import Scoreboard from './Scoreboard';
 
 export default function RoundEnd() {
-  const { roomState, playerId, isHost, isWitness, nextRound, leaveRoom } = useGame();
+  const { roomCode, roomState, playerId, isHost, isWitness, nextRound, resetGame, leaveRoom } = useGame();
+  const [codeCopied, setCodeCopied] = useState(false);
+
+  function copyCode() {
+    navigator.clipboard?.writeText(roomCode).catch(() => {});
+    setCodeCopied(true);
+    setTimeout(() => setCodeCopied(false), 1500);
+  }
 
   if (!roomState) return null;
 
-  const { players, roundResult, allTargets, round } = roomState;
-  const { reason, winnerLawyerId } = roundResult || {};
+  const { players, roundResult, allTargets, round, winScore } = roomState;
+  const { reason, winnerLawyerId, gameOver } = roundResult || {};
 
   const winnerLawyer = winnerLawyerId ? players.find((p) => p.id === winnerLawyerId) : null;
   const witness = players.find((p) => p.role === 'witness');
+  const gameWinner = gameOver ? players.find((p) => p.id === gameOver.winnerId) : null;
+  const iAmGameWinner = gameOver?.winnerId === playerId;
 
   const isLawyerWin = reason === 'lawyer-win';
   const isTimerWin = reason === 'timer';
   const isWitnessLeft = reason === 'witness-left';
 
-  // Who controls "Next Round":
-  // - The witness who just played (they're becoming a lawyer next round)
-  // - If the witness left, fall back to the host
+  // Who controls "Next Round" / "Play Again":
+  // - For game-over: host only triggers the full reset
+  // - For normal round end: the outgoing witness (falls back to host if witness left)
   const witnessStillPresent = !!witness;
-  const canAdvance = isWitness || (!witnessStillPresent && isHost);
-  const waitingFor = witnessStillPresent
+  const canAdvance = gameOver
+    ? isHost
+    : (isWitness || (!witnessStillPresent && isHost));
+  const waitingFor = gameOver
+    ? 'Waiting for host to start a new game…'
+    : witnessStillPresent
     ? `Waiting for ${witness.name} to start next round…`
     : 'Waiting for host to start next round…';
 
-  // Next witness preview
+  // Next witness preview (only relevant if game is not over)
   const nextWitnessIdx = players.length > 0
     ? ((roomState.witnessIndex ?? 0) + 1) % players.length
     : 0;
-  const nextWitness = players[nextWitnessIdx];
+  const nextWitness = !gameOver ? players[nextWitnessIdx] : null;
 
   return (
     <div className="min-h-screen flex flex-col p-4 gap-5 max-w-lg mx-auto pb-8">
@@ -37,32 +51,54 @@ export default function RoundEnd() {
       {/* Header */}
       <div className="flex items-center justify-between pt-2">
         <div className="text-xl font-black text-amber-400">OBJECTION!</div>
-        <span className="badge bg-zinc-800 text-zinc-300 text-xs">Round {round} ended</span>
+        <div className="flex items-center gap-2">
+          <button
+            className="text-xs font-bold px-2 py-1 rounded-lg bg-zinc-800 text-amber-400 tracking-widest active:opacity-70 transition-opacity"
+            onClick={copyCode}
+            title="Copy room code"
+          >
+            {codeCopied ? '✓ Copied' : roomCode}
+          </button>
+          <span className="badge bg-zinc-800 text-zinc-300 text-xs">Round {round} ended</span>
+        </div>
       </div>
+
+      {/* Game-over banner */}
+      {gameOver && (
+        <div className="rounded-3xl p-6 text-center border-2 bg-amber-400/10 border-amber-400">
+          <div className="text-5xl mb-2">🏆</div>
+          <div className="text-3xl font-black text-amber-400">
+            {iAmGameWinner ? 'You Win!' : `${gameWinner?.name || 'Someone'} Wins!`}
+          </div>
+          <div className="text-zinc-300 text-sm mt-2">
+            {gameWinner?.name} reached {winScore} points — game over!
+          </div>
+        </div>
+      )}
 
       {/* Round result banner */}
       <div className={`rounded-3xl p-6 text-center border-2 ${
         isLawyerWin
           ? 'bg-emerald-900/20 border-emerald-500'
           : isTimerWin
-          ? 'bg-blue-900/20 border-blue-500'
+          ? 'bg-zinc-800/30 border-zinc-700'
           : isWitnessLeft
           ? 'bg-red-900/20 border-red-700'
           : 'bg-zinc-800/50 border-zinc-700'
       }`}>
         <div className="text-5xl mb-2">
-          {isLawyerWin ? '⚖️' : isTimerWin ? '🛡️' : isWitnessLeft ? '🚪' : '🔔'}
+          {isLawyerWin ? '⚖️' : isTimerWin ? '⏱️' : isWitnessLeft ? '🚪' : '🔔'}
         </div>
         <div className={`text-2xl font-black ${
           isLawyerWin ? 'text-emerald-400'
-          : isTimerWin ? 'text-blue-400'
+          : isTimerWin ? 'text-zinc-400'
           : isWitnessLeft ? 'text-red-400'
           : 'text-zinc-300'
         }`}>
           {isLawyerWin
-            ? `${winnerLawyer?.name || 'A Lawyer'} wins!`
+            ? `${winnerLawyer?.name || 'A Lawyer'} wins the round!`
             : isTimerWin
-            ? `${witness?.name || 'Witness'} survives!`
+            ? `Time's up — no points`
             : isWitnessLeft
             ? 'Witness left the game'
             : 'Round ended'}
@@ -71,7 +107,7 @@ export default function RoundEnd() {
           {isLawyerWin
             ? `${winnerLawyer?.name} +1 pt · ${witness?.name} +1 pt`
             : isTimerWin
-            ? `${witness?.name} +2 pts`
+            ? `No points awarded`
             : 'No points awarded'}
         </div>
       </div>
@@ -97,7 +133,7 @@ export default function RoundEnd() {
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-white text-sm">{p.name}</span>
                     {p.id === winnerLawyerId && (
-                      <span className="badge bg-emerald-500/20 text-emerald-400 text-xs">Winner</span>
+                      <span className="badge bg-emerald-500/20 text-emerald-400 text-xs">Round winner</span>
                     )}
                     {p.id === playerId && (
                       <span className="badge bg-zinc-700 text-zinc-300 text-xs">You</span>
@@ -112,11 +148,16 @@ export default function RoundEnd() {
 
       {/* Scoreboard */}
       <div className="card">
-        <p className="font-bold text-white mb-3">Scoreboard</p>
-        <Scoreboard players={players} highlightId={playerId} />
+        <div className="flex items-center justify-between mb-3">
+          <p className="font-bold text-white">Scoreboard</p>
+          {winScore && (
+            <span className="text-xs text-zinc-500">First to {winScore} pts wins</span>
+          )}
+        </div>
+        <Scoreboard players={players} highlightId={playerId} winScore={winScore} />
       </div>
 
-      {/* Next round info */}
+      {/* Next witness preview */}
       {nextWitness && (
         <div className="card bg-zinc-900/50 text-center">
           <p className="text-zinc-400 text-sm">Next round:</p>
@@ -129,8 +170,8 @@ export default function RoundEnd() {
       {/* Actions */}
       <div className="flex flex-col gap-3">
         {canAdvance ? (
-          <button className="btn-primary w-full text-xl py-5" onClick={nextRound}>
-            Next Round →
+          <button className="btn-primary w-full text-xl py-5" onClick={gameOver ? resetGame : nextRound}>
+            {gameOver ? 'Play Again →' : 'Next Round →'}
           </button>
         ) : (
           <div className="card text-center py-4">

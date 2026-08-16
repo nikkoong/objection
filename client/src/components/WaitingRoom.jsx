@@ -8,7 +8,7 @@ export default function WaitingRoom() {
   } = useGame();
 
   const players = roomState?.players || [];
-  const canStart = players.length >= 2;
+  const canStart = players.length >= 3;
 
   // Auto-calculate: 1 min per lawyer (all players except the witness)
   const lawyerCount = Math.max(players.length - 1, 1);
@@ -92,7 +92,7 @@ export default function WaitingRoom() {
         </div>
         {!canStart && (
           <p className="text-zinc-500 text-sm text-center mt-1">
-            Need at least 2 players to start
+            Need at least 3 players to start
           </p>
         )}
       </div>
@@ -165,7 +165,7 @@ export default function WaitingRoom() {
 
       <div className="text-zinc-600 text-xs text-center leading-relaxed pb-4">
         Lawyers try to make the Witness trigger their secret Target.<br />
-        The Witness survives the timer to win the round.
+        First player to reach <span className="text-zinc-500 font-semibold">7 points</span> wins the game.
       </div>
 
       <style>{`

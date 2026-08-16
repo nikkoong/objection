@@ -28,6 +28,8 @@ const initialState = {
   roomState: null,  // full room state from server
   error: null,
   connected: false,
+  showHowToPlay: false,
+  howToPlayShownForGame: null, // roomCode of the game we already showed the modal for
 };
 
 function reducer(state, action) {
@@ -44,17 +46,28 @@ function reducer(state, action) {
     case 'ROOM_UPDATED': {
       const r = action.payload;
       let screen = state.screen;
+      let showHowToPlay = state.showHowToPlay;
+      let howToPlayShownForGame = state.howToPlayShownForGame;
       if (r.phase === 'waiting') screen = 'waiting';
-      else if (r.phase === 'playing') screen = 'playing';
+      else if (r.phase === 'playing') {
+        // Show how-to-play only once per game (not every round)
+        if (screen !== 'playing' && howToPlayShownForGame !== state.roomCode) {
+          showHowToPlay = true;
+          howToPlayShownForGame = state.roomCode;
+        }
+        screen = 'playing';
+      }
       else if (r.phase === 'round-end') screen = 'round-end';
-      return { ...state, roomState: r, screen, error: null };
+      return { ...state, roomState: r, screen, showHowToPlay, howToPlayShownForGame, error: null };
     }
+    case 'DISMISS_HOW_TO_PLAY':
+      return { ...state, showHowToPlay: false };
     case 'SET_ERROR':
       return { ...state, error: action.payload };
     case 'CLEAR_ERROR':
       return { ...state, error: null };
     case 'LEAVE_ROOM':
-      return { ...state, roomCode: null, roomState: null, screen: 'landing', error: null };
+      return { ...state, roomCode: null, roomState: null, screen: 'landing', error: null, howToPlayShownForGame: null };
     default:
       return state;
   }
@@ -72,7 +85,7 @@ export function GameProvider({ children }) {
 
     socket.on('connect', () => {
       dispatch({ type: 'SET_CONNECTED', payload: true });
-      // Auto-rejoin if we have a stored room (reconnection after drop)
+      // Auto-rejoin if we have a stored room (reconnection / page refresh)
       const stored = localStorage.getItem('objection_room_code');
       const storedName = localStorage.getItem('objection_player_name');
       const storedId = localStorage.getItem('objection_player_id');
@@ -91,7 +104,21 @@ export function GameProvider({ children }) {
       dispatch({ type: 'ROOM_JOINED', payload: data });
     });
     socket.on('room-updated', (data) => dispatch({ type: 'ROOM_UPDATED', payload: data }));
-    socket.on('error', ({ message }) => dispatch({ type: 'SET_ERROR', payload: message }));
+    socket.on('game-reset', () => {
+      localStorage.removeItem('objection_room_code');
+      dispatch({ type: 'LEAVE_ROOM' });
+    });
+    socket.on('error', ({ message }) => {
+      // If auto-rejoin failed (room gone after server restart), clear stale storage
+      // and drop back to landing without showing a confusing error
+      const stored = localStorage.getItem('objection_room_code');
+      if (stored && message === 'Room not found') {
+        localStorage.removeItem('objection_room_code');
+        dispatch({ type: 'LEAVE_ROOM' });
+        return;
+      }
+      dispatch({ type: 'SET_ERROR', payload: message });
+    });
 
     return () => {
       socket.off('connect');
@@ -99,6 +126,7 @@ export function GameProvider({ children }) {
       socket.off('room-created');
       socket.off('room-joined');
       socket.off('room-updated');
+      socket.off('game-reset');
       socket.off('error');
       socket.disconnect();
     };
@@ -184,7 +212,12 @@ export function GameProvider({ children }) {
     setTimeout(done, 300);
   }, [state.roomCode]);
 
+  const resetGame = useCallback(() => {
+    socket.emit('reset-game', { code: state.roomCode });
+  }, [state.roomCode]);
+
   const clearError = useCallback(() => dispatch({ type: 'CLEAR_ERROR' }), []);
+  const dismissHowToPlay = useCallback(() => dispatch({ type: 'DISMISS_HOW_TO_PLAY' }), []);
 
   // Derived helpers
   const me = state.roomState?.players?.find((p) => p.id === state.playerId) || null;
@@ -216,8 +249,10 @@ export function GameProvider({ children }) {
     revealTarget,
     endRound,
     nextRound,
+    resetGame,
     leaveRoom,
     clearError,
+    dismissHowToPlay,
   };
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;

@@ -67,6 +67,12 @@ export default function ObjectionsFAQ() {
               </button>
             </div>
 
+            {/* Win condition reminder */}
+            <div className="bg-zinc-900 border border-amber-400/30 rounded-2xl p-4 text-sm text-zinc-300 leading-relaxed">
+              <span className="text-amber-400 font-bold">🏆 First to 7 points wins.</span>
+              {' '}Lawyers and the Witness both earn +1 pt when a target is hit. No points if the timer runs out.
+            </div>
+
             {/* Ruling reminder */}
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 text-sm text-zinc-300 leading-relaxed">
               <p>
