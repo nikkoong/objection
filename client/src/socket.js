@@ -6,6 +6,8 @@ const SERVER_URL =
 
 const socket = io(SERVER_URL, {
   autoConnect: false,
+  transports: ['websocket', 'polling'], // WebSocket first — avoids Render's 30s polling timeout
+  upgradeTimeout: 10000,
   reconnection: true,
   reconnectionAttempts: 5,
   reconnectionDelay: 1000,
