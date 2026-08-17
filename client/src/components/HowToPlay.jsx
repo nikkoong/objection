@@ -28,13 +28,13 @@ export default function HowToPlay({ onClose }) {
           <li className="flex gap-3">
             <span className="text-amber-400 font-black text-base shrink-0 w-6">3.</span>
             <span>
-              A lawyer asks the Witness a line of questioning to steer them toward saying their target. If the Witness says a lawyer's target at any point, <span className="text-white font-bold">that lawyer wins, even if it's not their turn.</span>
+              A lawyer asks the Witness a series of questions with the aim of making the Witness say their target. If the Witness says a lawyer's target at any point, <span className="text-white font-bold">that lawyer wins, even if it's not their turn.</span>
             </span>
           </li>
           <li className="flex gap-3">
             <span className="text-amber-400 font-black text-base shrink-0 w-6">4.</span>
             <span>
-              Each lawyer has <span className="text-white font-bold">2 objection tokens</span>. Use them to interrupt another lawyer's line of questioning for irrelevant, leading, or otherwise objectionable questions.
+              Each lawyer has <span className="text-white font-bold">3 objection tokens</span>. Use them to interrupt another lawyer's line of questioning for irrelevant, leading, or otherwise objectionable questions.
             </span>
           </li>
           <li className="flex gap-3">

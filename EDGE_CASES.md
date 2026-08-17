@@ -71,7 +71,7 @@ status, and what is still outstanding if you want to go further.
 | Witness is the only player left after others disconnect | Partial | Witness can still rotate lawyers (no-op), end round, and advance. Harmless but odd |
 | All lawyers disconnect during a round | Not handled | Witness is stuck with no lawyers. Round should auto-end. Currently requires witness to manually tap "End Round Early" |
 | `rotate-lawyer` with 0 lawyers | **Handled** | `rotateLawyer` returns `room` unchanged if `lawyers.length === 0` |
-| `spend-token` when already at 0 tokens | **Handled** | `if (player.objectionTokens > 0)` guard in gameState |
+| `spend-token` when already at 0 tokens | **Handled** | `if (player.objectionTokens > 0)` guard in gameState; lawyers start with 3 tokens by default |
 | Scenario or target pool is empty | Not guarded | If `scenarios.json` or `targets.json` is an empty array, `startGame` will crash (`undefined` scenario). Add a check if you edit the config files |
 | Targets pool smaller than lawyer count | **Handled** | `i % shuffledTargets.length` wraps around so targets repeat rather than crash |
 

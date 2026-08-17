@@ -85,6 +85,8 @@ On mobile: use your machine's local IP, e.g. `http://192.168.1.X:5173`
 | Witness survives timer | Witness +2 |
 | Objection dismissed | Objector loses 1 extra token |
 
+Each lawyer starts with **3 objection tokens** by default (4 in larger games).
+
 Play to 5, 10, or whenever you want to stop.
 
 ---
