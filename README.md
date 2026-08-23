@@ -8,12 +8,12 @@ Fast-paced courtroom improv party game. No accounts, no downloads: just open a l
 
 ## THE IDEA
 
-- One player is the **Witness**, put on the stand in an absurd courtroom scenario.
+- One player is the **Witness**, put on the stand in an absurd courtroom scenario. Their phone is the game controller.
 - Everyone else is a **Lawyer**, each holding a secret Target card.
 - Lawyers question the Witness one at a time, clockwise.
-- Any lawyer can spend an **Objection Token** at any moment to yell **"OBJECTION!"**
+- Any lawyer can spend an **Objection Token** at any moment to yell **"OBJECTION!"** — the timer auto-pauses while the Witness rules.
 - The Witness decides: **Sustained** (turn rotates) or **Dismissed** (objector loses another token).
-- First lawyer whose target gets triggered wins the round. If the Witness survives the timer — the Witness wins.
+- First lawyer whose target gets triggered wins the round. If the timer runs out — no one scores.
 
 ---
 
@@ -48,9 +48,9 @@ On mobile: use your machine's local IP, e.g. `http://192.168.1.X:5173`
 ## HOW TO PLAY
 
 ### Setup
-- Minimum 2 players (recommended 4–8).
+- Minimum 3 players (recommended 4–8).
 - One player creates a room, shares the 4-character room code.
-- Host picks the round timer (2 min for small groups, 4 min for larger).
+- Host picks the round timer: **Auto** (1 min per lawyer, computed automatically) or a manual preset (1–6 min).
 - Host starts the game — roles are assigned automatically.
 
 ### Roles
@@ -63,11 +63,11 @@ On mobile: use your machine's local IP, e.g. `http://192.168.1.X:5173`
 1. Witness reads the Scenario aloud.
 2. Witness starts the timer.
 3. Lawyers ask questions **one at a time**, clockwise.
-4. **At any point** before the Witness answers, a lawyer can spend a token and call **OBJECTION!** — they must name the type immediately.
-5. Witness rules: **Sustained** → turn rotates. **Dismissed** → objector loses another token.
+4. **At any point** before the Witness answers, a lawyer can spend a token and call **OBJECTION!** — they must name the type immediately. The timer **auto-pauses** until the Witness rules.
+5. Witness rules: **Sustained** → turn rotates. **Dismissed** → objector loses another token. The timer auto-resumes.
 6. If a Lawyer's target gets triggered → reveal it. Lawyer +1, Witness +1. Round ends.
-7. If the timer runs out → Witness +2. Round ends.
-8. Witness controls "Next Round" at the round-end screen. Witness role rotates clockwise.
+7. If the timer runs out → no points. Round ends.
+8. The outgoing Witness controls "Next Round" at the round-end screen. The Witness role rotates clockwise.
 
 ### The five objections
 | Type | Reason |
@@ -82,12 +82,31 @@ On mobile: use your machine's local IP, e.g. `http://192.168.1.X:5173`
 | Event | Points |
 |-------|--------|
 | Lawyer reveals target | Lawyer +1, Witness +1 |
-| Witness survives timer | Witness +2 |
+| Timer runs out | No points |
 | Objection dismissed | Objector loses 1 extra token |
 
-Each lawyer starts with **3 objection tokens** by default (4 in larger games).
+Each lawyer starts with **3 objection tokens** by default (4 in games with 5+ players).
 
-Play to 5, 10, or whenever you want to stop.
+First to **7 points** wins the game.
+
+---
+
+## THE WITNESS CONTROLLER
+
+The Witness's phone runs the round — no host dashboard needed:
+
+- **Timer controls** — start / pause / reset. The timer auto-pauses whenever an objection is raised, and auto-resumes after the Witness rules.
+- **Next Lawyer** — advances the turn clockwise after the witness answers.
+- **Objection rulings** — a full-screen **OBJECTION!** overlay appears with Sustained / Dismissed.
+- **End Round Early** — ends the round with no points.
+
+---
+
+## STAYING CONNECTED
+
+- Your identity is stored in the browser, so **refreshing the page or losing connection auto-rejoins you** to your room with your score, tokens, and secret target intact (30-second reconnect window).
+- If you leave mid-game, your slot is preserved — you can **rejoin by typing the same name**.
+- If the Witness disconnects mid-round, the round ends safely with no points.
 
 ---
 
@@ -118,6 +137,9 @@ objection/
 ├── client/
 │   └── src/
 │       ├── App.jsx           # Phase-based router
+│       ├── socket.js         # Socket.io client (auto-connect, reconnect)
+│       ├── config/
+│       │   └── gameConfig.js # Client timer presets (mirror of server config)
 │       ├── context/
 │       │   └── GameContext.jsx  # All socket state & actions
 │       └── components/
@@ -126,7 +148,10 @@ objection/
 │           ├── WitnessView.jsx
 │           ├── LawyerView.jsx
 │           ├── RoundEnd.jsx
-│           └── ObjectionsFAQ.jsx
+│           ├── HowToPlay.jsx
+│           ├── ObjectionsFAQ.jsx
+│           ├── Scoreboard.jsx
+│           └── Timer.jsx
 ├── render.yaml               # Render deploy config
 ├── HOSTING.md                # Hosting options comparison
 └── EDGE_CASES.md             # Production edge case audit
