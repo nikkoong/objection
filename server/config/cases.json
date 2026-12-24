@@ -1,0 +1,1002 @@
+[
+  {
+    "charge": "stealing 12 penguins from the city zoo",
+    "evidence": [
+      { "item": "A receipt for 40 lb of fish", "ask": "Who eats 40 lb of fish?" },
+      { "item": "A bathtub packed with ice", "ask": "Why is there ice in your bathtub?" },
+      { "item": "Honking heard at 3 a.m.", "ask": "Who complained about the honking?" }
+    ],
+    "questions": ["How did you get them all home?", "Who else knew about the penguins?", "What were you planning to do with them?"],
+    "targets": ["vehicle", "family", "money", "map", "clothing", "weather", "room", "neighbor", "swimming", "love", "sleep", "film"]
+  },
+  {
+    "charge": "giving every dog in town a mullet",
+    "evidence": [
+      { "item": "A framed \"before\" photo", "ask": "What were you thinking in the \"before\" photo?" },
+      { "item": "A waiting list 200 dogs long", "ask": "Who is at the top of the waiting list?" },
+      { "item": "One poodle in sunglasses", "ask": "Why does the poodle need sunglasses?" }
+    ],
+    "questions": ["Where did you get the idea?", "How did the owners react?", "What happened with the poodle?"],
+    "targets": ["award", "money", "compliment", "decade", "blame", "sport", "tool", "apologize", "party", "crying", "callart", "celebrity"]
+  },
+  {
+    "charge": "swapping the office coffee for decaf for 8 months",
+    "evidence": [
+      { "item": "A color-coded spreadsheet", "ask": "What does the red column mean?" },
+      { "item": "A hidden espresso machine", "ask": "Why did you hide the espresso machine?" },
+      { "item": "A manager asleep at his desk", "ask": "What did you do when he fell asleep?" }
+    ],
+    "questions": ["When did you first make the switch?", "What was the spreadsheet for?", "Who used the espresso machine?"],
+    "targets": ["day", "apologize", "coworker", "kitchen", "noise", "brand", "doctor", "time", "promise", "math", "secret", "crying"]
+  },
+  {
+    "charge": "playing five hours of sea shanties at a wedding",
+    "evidence": [
+      { "item": "A deleted playlist called \"Romance\"", "ask": "Why did you delete the \"Romance\" playlist?" },
+      { "item": "A captain's hat", "ask": "Where did the captain's hat come from?" },
+      { "item": "A soaked wedding cake", "ask": "Who fell into the cake?" }
+    ],
+    "questions": ["What did the couple ask you to play?", "How did the cake get wet?", "What did the guests do in hour three?"],
+    "targets": ["song", "alcohol", "family", "gift", "animal", "color", "money", "water", "crying", "blame", "dancing", "impression"]
+  },
+  {
+    "charge": "haunting your own apartment to get out of the lease",
+    "evidence": [
+      { "item": "A fog machine, still warm", "ask": "What do you usually use the fog machine for?" },
+      { "item": "A bedsheet with two eyeholes", "ask": "Whose bedsheet is it?" },
+      { "item": "A one-star review signed \"The Ghost\"", "ask": "Why did the ghost only give one star?" }
+    ],
+    "questions": ["When did you first see the ghost?", "Why do you own a fog machine?", "What does the ghost want?"],
+    "targets": ["film", "neighbor", "money", "furniture", "pet", "time", "smell", "scared", "shop", "soundeffect", "history", "bathroom"]
+  },
+  {
+    "charge": "swapping a Van Gogh for a page from a coloring book",
+    "evidence": [
+      { "item": "Green crayon under your nails", "ask": "What were you doing with a green crayon?" },
+      { "item": "A signature: \"Vincent, age 6\"", "ask": "Who is Vincent, age 6?" },
+      { "item": "A guard bribed with a sticker", "ask": "What was on the sticker?" }
+    ],
+    "questions": ["Where is the real painting now?", "How did you carry it out?", "Why do you think nobody noticed?"],
+    "targets": ["child", "money", "teacher", "tool", "city", "bag", "snack", "talent", "flower", "clothing", "room", "night"]
+  },
+  {
+    "charge": "starting tiny fires so you could heroically put them out",
+    "evidence": [
+      { "item": "Forty-six birthday candles", "ask": "Why did you need 46 candles?" },
+      { "item": "A calendar marked \"SAVE DAY\"", "ask": "Who else has seen the calendar?" },
+      { "item": "A selfie taken before the alarm", "ask": "Why were you smiling in the selfie?" }
+    ],
+    "questions": ["Whose birthday was it?", "What does \"save day\" mean?", "Who did you send the selfie to?"],
+    "targets": ["month", "superhero", "family", "cooking", "social", "age", "pet", "award", "vehicle", "bored", "party", "dessert"]
+  },
+  {
+    "charge": "claiming 14 rabbits as dependents on your taxes",
+    "evidence": [
+      { "item": "A very small bunk bed", "ask": "Who sleeps on the top bunk?" },
+      { "item": "School photos of every rabbit", "ask": "Who took the school photos?" },
+      { "item": "A hat with a false bottom", "ask": "What do you keep in the hat?" }
+    ],
+    "questions": ["Which one is the oldest?", "What does a normal day at home look like?", "How are they doing at school?"],
+    "targets": ["friend", "vegetable", "math", "money", "ex", "magic", "sport", "dream", "doctor", "government", "breakfast", "gift"]
+  },
+  {
+    "charge": "changing every stop sign to say STOP, DROP AND ROLL",
+    "evidence": [
+      { "item": "Three hundred stencils", "ask": "Where did you learn to stencil?" },
+      { "item": "A mayor covered in grass stains", "ask": "How did the mayor get so grassy?" },
+      { "item": "A thank-you card from a laundromat", "ask": "What did the laundromat thank you for?" }
+    ],
+    "questions": ["What happened on the first morning?", "How do you know the laundromat?", "What did the mayor say to you?"],
+    "targets": ["vehicle", "injury", "police", "dancing", "map", "childhood", "clothing", "sport", "road", "safety", "quote", "sleep"]
+  },
+  {
+    "charge": "serving a seven-course dinner made only of raw onions",
+    "evidence": [
+      { "item": "A menu that says \"trust me\"", "ask": "Why should anyone trust this menu?" },
+      { "item": "Eight guests in swimming goggles", "ask": "Whose idea were the goggles?" },
+      { "item": "An onion wearing a birthday candle", "ask": "What did the onion wish for?" }
+    ],
+    "questions": ["Talk us through dessert.", "Who was the birthday for?", "What did you eat as a child?"],
+    "targets": ["farm", "alcohol", "cold", "ex", "friend", "country", "shop", "smell", "allergy", "bet", "gift", "age"]
+  },
+  {
+    "charge": "releasing 200 butterflies at your boss's funeral",
+    "evidence": [
+      { "item": "A net with a hole in it", "ask": "Who made the hole in the net?" },
+      { "item": "A eulogy that says \"wait for it\"", "ask": "What were they waiting for?" },
+      { "item": "A widow with a butterfly in her hat", "ask": "What did you say to the widow?" }
+    ],
+    "questions": ["Where did you get the butterflies?", "How did the family react?", "What did you say in your speech?"],
+    "targets": ["shop", "flower", "scared", "compliment", "color", "coworker", "weather", "crying", "accident", "quote", "bag", "time"]
+  },
+  {
+    "charge": "making dental patients watch your vacation videos",
+    "evidence": [
+      { "item": "A nine-hour film called \"Part One\"", "ask": "Why is there only a \"Part One\"?" },
+      { "item": "A ceiling-mounted projector", "ask": "Who installed the projector?" },
+      { "item": "A patient who now speaks Italian", "ask": "What did the patient say in Italian?" }
+    ],
+    "questions": ["What happens in Part One?", "What did patients say when they could talk?", "Where should they go on their next trip?"],
+    "targets": ["birthday", "meat", "water", "weather", "airport", "drink", "thank", "crying", "time", "camping", "shoes", "sleep"]
+  },
+  {
+    "charge": "training your gym clients to do your housework",
+    "evidence": [
+      { "item": "A \"mop and squat\" class schedule", "ask": "What does a \"mop and squat\" look like?" },
+      { "item": "Spotless windows", "ask": "Who does your windows?" },
+      { "item": "A client holding a trophy and a sponge", "ask": "What is the trophy for?" }
+    ],
+    "questions": ["What does a beginner class look like?", "Who won the trophy?", "What do you do while they work?"],
+    "targets": ["room", "clothing", "promise", "pet", "talent", "day", "compliment", "song", "family", "injury", "sleep", "color"]
+  },
+  {
+    "charge": "bringing an emotional support pig to a fancy restaurant",
+    "evidence": [
+      { "item": "A tiny bow tie, size: pig", "ask": "Who tied the bow tie?" },
+      { "item": "A bill with nine desserts on it", "ask": "Who ate nine desserts?" },
+      { "item": "A one-word review: \"Oink\"", "ask": "Who wrote the review?" }
+    ],
+    "questions": ["What did the pig order?", "Where was the pig sitting?", "How do you two spend your weekends?"],
+    "targets": ["tradition", "fruit", "vehicle", "ex", "cheese", "alcohol", "furniture", "doctor", "soundeffect", "gift", "age", "love"]
+  },
+  {
+    "charge": "getting 30 tourists lost on a one-street walking tour",
+    "evidence": [
+      { "item": "A map drawn on a napkin", "ask": "Who drew the map?" },
+      { "item": "Thirty matching red ponchos", "ask": "Why did everyone need a poncho?" },
+      { "item": "A postcard from another country", "ask": "How did you end up in another country?" }
+    ],
+    "questions": ["What was the first stop?", "When did you know you were lost?", "How did you keep the group calm?"],
+    "targets": ["shoes", "weather", "restaurant", "history", "time", "phone", "sing", "water", "luck", "thank", "blame", "hungry"]
+  },
+  {
+    "charge": "investing a client's life savings in trading cards",
+    "evidence": [
+      { "item": "A binder kept in a bank vault", "ask": "Why is the binder in a bank?" },
+      { "item": "A chart with only one line on it", "ask": "Which way does the line go?" },
+      { "item": "A client dressed as a dragon", "ask": "Why is your client dressed as a dragon?" }
+    ],
+    "questions": ["What did you tell the client?", "Which card is worth the most?", "What does your office look like?"],
+    "targets": ["dream", "toy", "child", "apologize", "bignumber", "film", "furniture", "decade", "advice", "luck", "ex", "retire"]
+  },
+  {
+    "charge": "delaying a flight with a surprise talent show",
+    "evidence": [
+      { "item": "A sash that says \"Row 14 Champion\"", "ask": "What did the Row 14 Champion do?" },
+      { "item": "A pilot holding a ukulele", "ask": "What did the pilot play?" },
+      { "item": "Ninety missed connections", "ask": "Where were those people meant to be?" }
+    ],
+    "questions": ["Who was the best act?", "What did you perform?", "How did the crew try to stop you?"],
+    "targets": ["song", "magic", "dancing", "city", "gift", "snack", "apologize", "duration", "award", "musician", "family", "impression"]
+  },
+  {
+    "charge": "photographing a whole wedding with an imaginary camera",
+    "evidence": [
+      { "item": "An invoice for \"invisible prints\"", "ask": "What does an invisible print cost?" },
+      { "item": "A bride squinting at a blank album", "ask": "What did you tell the bride?" },
+      { "item": "Forty guests saying \"cheese\"", "ask": "Why did you make them say \"cheese\"?" }
+    ],
+    "questions": ["Describe your favorite shot.", "How did you focus the camera?", "What did the couple say to you?"],
+    "targets": ["contract", "crying", "flower", "weather", "callart", "family", "clothing", "dessert", "apologize", "animal", "dancing", "phone"]
+  },
+  {
+    "charge": "auditing your childhood bully for ten years in a row",
+    "evidence": [
+      { "item": "A yearbook with one face circled", "ask": "Whose face did you circle?" },
+      { "item": "A receipt for a single stamp", "ask": "What was the stamp for?" },
+      { "item": "A calendar marked \"HIM AGAIN\"", "ask": "What happens on \"HIM AGAIN\" day?" }
+    ],
+    "questions": ["What did this person do to you?", "What did you find in year six?", "What will you do when it's over?"],
+    "targets": ["teacher", "prison", "sport", "insult", "social", "coffee", "month", "crying", "snack", "vacation", "letter", "promise"]
+  },
+  {
+    "charge": "replacing a champion's hot dogs with carrots",
+    "evidence": [
+      { "item": "An orange-stained tablecloth", "ask": "How did the tablecloth get stained?" },
+      { "item": "A bag of 60 empty buns", "ask": "What did you do with 60 hot dogs?" },
+      { "item": "A champion who can now see in the dark", "ask": "What can the champion see now?" }
+    ],
+    "questions": ["What was your plan for the final?", "Who were you really cheering for?", "How did the champion find out?"],
+    "targets": ["spice", "award", "animal", "family", "kitchen", "doctor", "apologize", "farm", "bet", "drink", "night", "brand"]
+  },
+  {
+    "charge": "making X-rays into sheet music for your jazz band",
+    "evidence": [
+      { "item": "A song called \"Molar in B Flat\"", "ask": "What is \"Molar in B Flat\" about?" },
+      { "item": "A drum kit next to the dentist's chair", "ask": "When do you play the drums?" },
+      { "item": "A patient asking for royalties", "ask": "How much did the patient ask for?" }
+    ],
+    "questions": ["How does the song go?", "Who else is in the band?", "Which patient sounded best?"],
+    "targets": ["contract", "animal", "holiday", "party", "dream", "city", "clothing", "alcohol", "talent", "sleep", "medicine", "noise"]
+  },
+  {
+    "charge": "grading students by the length of their names",
+    "evidence": [
+      { "item": "A ruler with \"TRUTH\" written on it", "ask": "What is the \"TRUTH\" ruler for?" },
+      { "item": "Maximilian Featherstonehaugh's A+", "ask": "What did Maximilian write in the exam?" },
+      { "item": "A petition signed by Bo, Al and Ty", "ask": "What did Bo, Al and Ty want?" }
+    ],
+    "questions": ["What did Bo say to you?", "How did you come up with this?", "What happened when parents called?"],
+    "targets": ["math", "family", "bet", "tradition", "history", "coffee", "sport", "apologize", "celebrity", "book", "furniture", "advice"]
+  },
+  {
+    "charge": "selling a house by telling buyers it is only mostly haunted",
+    "evidence": [
+      { "item": "A price list with \"ghost: included\"", "ask": "Why does the ghost cost extra?" },
+      { "item": "A brochure with one blurry corner", "ask": "What are you hiding in the brochure?" },
+      { "item": "A chain that rattles on a timer", "ask": "Who set the timer on the chain?" }
+    ],
+    "questions": ["Which room is the ghost in?", "Who lived there before?", "What do you tell families with kids?"],
+    "targets": ["ex", "trees", "furniture", "history", "smell", "cooking", "pet", "insurance", "scared", "time", "soundeffect", "garden"]
+  },
+  {
+    "charge": "installing a hot tub in your studio apartment",
+    "evidence": [
+      { "item": "A bed now used as a diving board", "ask": "Who used the bed as a diving board?" },
+      { "item": "A ceiling stain shaped like a duck", "ask": "What do you tell people about the duck?" },
+      { "item": "A guest list for \"Tub Tuesday\"", "ask": "Who is on the Tub Tuesday list?" }
+    ],
+    "questions": ["Where do you sleep now?", "What did the people downstairs say?", "What happens on Tub Tuesday?"],
+    "targets": ["alcohol", "neighbor", "party", "clothing", "tool", "snack", "musician", "noise", "love", "cold", "weather", "friend"]
+  },
+  {
+    "charge": "putting mystery hot sauce in every customer's coffee",
+    "evidence": [
+      { "item": "A wall of 90 tiny bottles", "ask": "Which of the 90 bottles is your favorite?" },
+      { "item": "A mug labeled \"GOOD LUCK\"", "ask": "Who gets the \"GOOD LUCK\" mug?" },
+      { "item": "A tip jar full of angry notes", "ask": "What does the angriest note say?" }
+    ],
+    "questions": ["What do you say when they order?", "Which customer took it worst?", "What was in the strongest one?"],
+    "targets": ["crying", "country", "doctor", "insult", "bathroom", "insurance", "vegetable", "celebrity", "apologize", "day", "compliment", "animal"]
+  },
+  {
+    "charge": "framing a snowman for a string of cookie thefts",
+    "evidence": [
+      { "item": "A carrot at the crime scene", "ask": "What happened to the carrot?" },
+      { "item": "Wet footprints that stop halfway", "ask": "Where did the footprints stop?" },
+      { "item": "Your scarf, found on the snowman", "ask": "When did you last wear the scarf?" }
+    ],
+    "questions": ["When did you last see the snowman?", "Where were you that night?", "Why is your scarf on him?"],
+    "targets": ["time", "drink", "news", "neighbor", "room", "holiday", "shoes", "police", "weapon", "season", "blame", "child"]
+  },
+  {
+    "charge": "teaching the zoo's monkeys to pickpocket tourists",
+    "evidence": [
+      { "item": "A monkey wearing four watches", "ask": "Who used to own the watches?" },
+      { "item": "A tiny diploma", "ask": "What did the monkey study?" },
+      { "item": "A fanny pack full of bananas", "ask": "What else was in the fanny pack?" }
+    ],
+    "questions": ["How did the training work?", "What was the most valuable thing they took?", "Who was your best student?"],
+    "targets": ["gift", "teacher", "compliment", "phone", "jewelry", "country", "talent", "police", "snack", "magic", "promise", "film"]
+  },
+  {
+    "charge": "running a fake museum tour full of made-up facts",
+    "evidence": [
+      { "item": "A plaque that reads \"probably a king\"", "ask": "How do you know it was \"probably a king\"?" },
+      { "item": "A mummy with a care label", "ask": "What does the mummy's care label say?" },
+      { "item": "A visitor writing it all down", "ask": "What did the visitor write down?" }
+    ],
+    "questions": ["What is the oldest thing in there?", "Who is the king on the plaque?", "What did visitors ask you?"],
+    "targets": ["history", "country", "meat", "decade", "thank", "love", "weapon", "teacher", "clothing", "talent", "pet", "book"]
+  },
+  {
+    "charge": "posing as a cleaner to spy on your own staff",
+    "evidence": [
+      { "item": "A fake mustache stuck to a mop", "ask": "How did the mustache end up on a mop?" },
+      { "item": "A notebook titled \"WHO SAID WHAT\"", "ask": "Who said the worst thing in the notebook?" },
+      { "item": "Your \"Employee of the Month\" photo", "ask": "Who voted for Employee of the Month?" }
+    ],
+    "questions": ["What did you learn on the first day?", "Who came closest to catching you?", "How did you win the award?"],
+    "targets": ["coworker", "insult", "snack", "bathroom", "crying", "secret", "retire", "friend", "impression", "quote", "soap", "day"]
+  },
+  {
+    "charge": "prank calling every bakery in town for a year",
+    "evidence": [
+      { "item": "A phone bill 80 pages long", "ask": "Who did you call the most?" },
+      { "item": "A list titled \"FUNNY ROLLS\"", "ask": "Which roll was the funniest?" },
+      { "item": "400 unclaimed baguettes", "ask": "Where do you keep 400 baguettes?" }
+    ],
+    "questions": ["What did you say when they answered?", "What voice do you use?", "What happened to all the bread?"],
+    "targets": ["impression", "cheese", "bird", "fire", "bored", "childhood", "apologize", "time", "friend", "spice", "police", "celebrity"]
+  },
+  {
+    "charge": "designing a golf course that is impossible to lose on",
+    "evidence": [
+      { "item": "A hole the size of a swimming pool", "ask": "How do you miss a hole that big?" },
+      { "item": "A windmill that says \"well done\"", "ask": "Who taught the windmill to talk?" },
+      { "item": "Eighteen participation trophies", "ask": "Who are the trophies for?" }
+    ],
+    "questions": ["What is hole nine like?", "Who asked you to build this?", "How did the professionals react?"],
+    "targets": ["animal", "retire", "child", "crying", "water", "vehicle", "celebrity", "toy", "weather", "trees", "sleep", "drink"]
+  },
+  {
+    "charge": "billing a client 80 hours for a movie marathon",
+    "evidence": [
+      { "item": "A legal pad covered in butter", "ask": "Why is there butter on the legal pad?" },
+      { "item": "An invoice for \"popcorn research\"", "ask": "What did the popcorn research show?" },
+      { "item": "A couch with a you-shaped dent", "ask": "Who shaped the couch?" }
+    ],
+    "questions": ["What were you researching?", "Which hour was the most useful?", "What did the client say?"],
+    "targets": ["blame", "celebrity", "superhero", "holiday", "sleep", "love", "day", "clothing", "apologize", "pet", "scared", "drink"]
+  },
+  {
+    "charge": "rigging the village pumpkin contest",
+    "evidence": [
+      { "item": "A pumpkin with a zipper", "ask": "What is the zipper for?" },
+      { "item": "A bicycle pump", "ask": "Why did you need a bicycle pump?" },
+      { "item": "A judge covered in orange paint", "ask": "How did the judge get covered in paint?" }
+    ],
+    "questions": ["How big was your pumpkin last year?", "What is inside the zipper?", "How do you know the judge?"],
+    "targets": ["family", "farm", "neighbor", "garden", "cooking", "tool", "promise", "bet", "secret", "holiday", "luck", "vehicle"]
+  },
+  {
+    "charge": "faking weather reports to get a day at the beach",
+    "evidence": [
+      { "item": "A blizzard map drawn in marker", "ask": "Who drew the blizzard?" },
+      { "item": "Sand in the TV studio", "ask": "How did sand get into the studio?" },
+      { "item": "A cooler labeled \"NEWS EQUIPMENT\"", "ask": "What news equipment needs a cooler?" }
+    ],
+    "questions": ["What did you predict for Friday?", "Who went with you?", "What was in the cooler?"],
+    "targets": ["alcohol", "clothing", "bread", "friend", "boss", "color", "swimming", "vehicle", "injury", "time", "apologize", "musician"]
+  },
+  {
+    "charge": "running an illegal lemonade empire at age 40",
+    "evidence": [
+      { "item": "A briefcase full of sticky quarters", "ask": "Why are the quarters sticky?" },
+      { "item": "Eight children on the payroll", "ask": "What do the eight children do all day?" },
+      { "item": "A stand with valet parking", "ask": "Who comes by to use the valet?" }
+    ],
+    "questions": ["How did you get into lemonade?", "What do you pay the children?", "Who is your biggest rival?"],
+    "targets": ["bignumber", "toy", "vehicle", "family", "bank", "weather", "boss", "taxes", "brand", "teacher", "police", "secret"]
+  },
+  {
+    "charge": "hiding in a store overnight to test the mattresses",
+    "evidence": [
+      { "item": "A pillow with your name on it", "ask": "Why does the pillow have your name on it?" },
+      { "item": "A breakfast tray in aisle six", "ask": "Who made you breakfast?" },
+      { "item": "A security guard in slippers", "ask": "Why was the guard wearing slippers?" }
+    ],
+    "questions": ["What was your bedtime routine?", "How did you meet the guard?", "Which one was the best?"],
+    "targets": ["dream", "clothing", "time", "bathroom", "scared", "coffee", "book", "noise", "friend", "song", "neighbor", "animal"]
+  },
+  {
+    "charge": "teaching a parrot to insult your landlord",
+    "evidence": [
+      { "item": "A crossword with rude answers", "ask": "What was the clue for seven down?" },
+      { "item": "A cracker-shaped medal", "ask": "What did the parrot win the medal for?" },
+      { "item": "A lease with bite marks", "ask": "Who bit the lease?" }
+    ],
+    "questions": ["What was the first word it learned?", "When did the landlord hear it?", "What else can the parrot say?"],
+    "targets": ["impression", "bored", "gift", "celebrity", "pastjob", "day", "room", "apologize", "weather", "duration", "fruit", "teacher"]
+  },
+  {
+    "charge": "replacing the town statue with one of yourself",
+    "evidence": [
+      { "item": "A bronze nose left on your porch", "ask": "Why did you leave the nose behind?" },
+      { "item": "A plaque: \"Finally\"", "ask": "Why does the plaque say \"Finally\"?" },
+      { "item": "A pigeon that only sits on you", "ask": "What does the pigeon see in you?" }
+    ],
+    "questions": ["Who was the statue of before?", "How did you move it?", "What pose did you choose?"],
+    "targets": ["history", "vehicle", "award", "compliment", "clothing", "night", "friend", "politician", "weather", "tool", "callart", "talent"]
+  },
+  {
+    "charge": "organizing cage matches at a retirement home",
+    "evidence": [
+      { "item": "A belt that says \"BINGO CRUSHER\"", "ask": "Who is the Bingo Crusher?" },
+      { "item": "A walker with flames painted on it", "ask": "Who painted the flames?" },
+      { "item": "A betting slip in shaky handwriting", "ask": "Who did you bet on?" }
+    ],
+    "questions": ["Who is the reigning champion?", "What music do they walk out to?", "What did the nurses say?"],
+    "targets": ["song", "age", "injury", "party", "family", "soundeffect", "doctor", "animal", "sport", "insult", "snack", "dancing"]
+  },
+  {
+    "charge": "opening a five-star hotel inside a public library",
+    "evidence": [
+      { "item": "A minibar in the history section", "ask": "Who used the history minibar?" },
+      { "item": "Room service on a book cart", "ask": "What goes on the book cart?" },
+      { "item": "A guest in a robe, asking for quiet", "ask": "What did the guest in the robe say?" }
+    ],
+    "questions": ["What is included with breakfast?", "Which section is the best suite?", "How did the librarian find out?"],
+    "targets": ["taxes", "alcohol", "insurance", "snack", "celebrity", "clothing", "bathroom", "country", "apologize", "noise", "love", "swimming"]
+  },
+  {
+    "charge": "entering a horse in the city marathon as \"Dave\"",
+    "evidence": [
+      { "item": "A size 46 running shirt", "ask": "Where do you buy a size 46 running shirt?" },
+      { "item": "A finish time of 58 minutes", "ask": "How does Dave run so fast?" },
+      { "item": "A sugar cube in the winner's cup", "ask": "Who put the sugar in the cup?" }
+    ],
+    "questions": ["How do you know Dave?", "What did Dave eat before the race?", "How did you hide him at the start?"],
+    "targets": ["weather", "fruit", "shoes", "vegetable", "family", "bet", "doctor", "talent", "gift", "crying", "farm", "luck"]
+  },
+  {
+    "charge": "selling \"slightly used\" clouds by mail",
+    "evidence": [
+      { "item": "An empty box marked FRAGILE", "ask": "Why is the empty box marked FRAGILE?" },
+      { "item": "A ladder that goes nowhere", "ask": "Where does the ladder go?" },
+      { "item": "A returns form: \"it rained\"", "ask": "What did you do about the return?" }
+    ],
+    "questions": ["How do you catch one?", "Which one sells best?", "What did the unhappy customer say?"],
+    "targets": ["color", "gift", "city", "airport", "animal", "tool", "scared", "letter", "apologize", "dream", "insurance", "expert"]
+  },
+  {
+    "charge": "secretly narrating your neighbor's life over a speaker",
+    "evidence": [
+      { "item": "A script: \"He Reaches for the Milk\"", "ask": "What happens after he reaches for the milk?" },
+      { "item": "A microphone in a birdhouse", "ask": "Who put a microphone in there?" },
+      { "item": "A neighbor who has stopped going out", "ask": "Why has he stopped going out?" }
+    ],
+    "questions": ["What was the best episode?", "Do the voice for us.", "How did your neighbor react?"],
+    "targets": ["impression", "breakfast", "pet", "film", "sing", "time", "clothing", "love", "garden", "apologize", "talent", "phone"]
+  },
+  {
+    "charge": "holding a funeral for a houseplant during a work meeting",
+    "evidence": [
+      { "item": "A tiny coffin with drainage holes", "ask": "Who made the coffin?" },
+      { "item": "A hired bagpiper", "ask": "What did the bagpiper play?" },
+      { "item": "A slide titled \"Our Loss\"", "ask": "What was on the next slide?" }
+    ],
+    "questions": ["How did the plant die?", "What did you say about it?", "What did your boss do?"],
+    "targets": ["pet", "coworker", "crying", "water", "flower", "age", "blame", "song", "love", "dessert", "promise", "clothing"]
+  },
+  {
+    "charge": "swapping a groom's vows for a pizza menu",
+    "evidence": [
+      { "item": "A priest blessing the garlic bread", "ask": "What did the priest say about the garlic bread?" },
+      { "item": "A ring in a dipping sauce", "ask": "How did the ring get in the sauce?" },
+      { "item": "A bride whispering \"extra cheese\"", "ask": "What did the bride mean by that?" }
+    ],
+    "questions": ["At what point did people notice?", "What did the groom promise?", "How do you know the couple?"],
+    "targets": ["family", "crying", "alcohol", "vegetable", "bet", "ex", "friend", "quote", "accident", "clothing", "song", "hungry"]
+  },
+  {
+    "charge": "building a secret slide from your office to a bar",
+    "evidence": [
+      { "item": "A bucket of floor polish", "ask": "How slippery is the slide?" },
+      { "item": "A bartender who knows your extension", "ask": "What does the bartender say when you land?" },
+      { "item": "Trousers worn through at the seat", "ask": "What happened to your trousers?" }
+    ],
+    "questions": ["How did you build it?", "Who else has used it?", "What do you tell your boss?"],
+    "targets": ["tool", "coworker", "time", "insurance", "injury", "alcohol", "noise", "child", "friend", "song", "safety", "basement"]
+  },
+  {
+    "charge": "convincing a town that Tuesday was cancelled",
+    "evidence": [
+      { "item": "A letter from \"The Calendar Office\"", "ask": "Who works at the Calendar Office?" },
+      { "item": "A pile of unopened mail", "ask": "What was in all that mail?" },
+      { "item": "A baker crying over old bread", "ask": "What did you say to the baker?" }
+    ],
+    "questions": ["What did people do instead?", "Why that day?", "When did they find out?"],
+    "targets": ["family", "boss", "sleep", "apologize", "birthday", "teacher", "holiday", "blame", "doctor", "smell", "bored", "news"]
+  },
+  {
+    "charge": "wearing a bear costume to skip the line at a national park",
+    "evidence": [
+      { "item": "A picnic basket, empty", "ask": "What was in the picnic basket?" },
+      { "item": "A ranger holding a tranquilizer dart", "ask": "What did you say to the ranger?" },
+      { "item": "Fur in the gift shop", "ask": "How did your fur get in the gift shop?" }
+    ],
+    "questions": ["What went wrong in the gift shop?", "How do you act like a bear?", "What did you do when the ranger came?"],
+    "targets": ["soundeffect", "bread", "scared", "vehicle", "bathroom", "child", "trees", "social", "camping", "weather", "photo", "injury"]
+  },
+  {
+    "charge": "running a dating agency for garden gnomes",
+    "evidence": [
+      { "item": "A tiny candlelit table", "ask": "What was on the menu for the gnomes?" },
+      { "item": "A binder of \"compatible hats\"", "ask": "What makes two hats compatible?" },
+      { "item": "A gnome left at the altar", "ask": "Who left the gnome at the altar?" }
+    ],
+    "questions": ["Who was your first success?", "What makes a good match?", "What happened at the altar?"],
+    "targets": ["color", "compliment", "age", "crying", "alcohol", "celebrity", "tradition", "ex", "gift", "flower", "song", "hobby"]
+  },
+  {
+    "charge": "tricking your family into a reality show for two years",
+    "evidence": [
+      { "item": "A confession booth in the pantry", "ask": "What did people confess in the pantry?" },
+      { "item": "Cue cards taped to the fridge", "ask": "What was on the cue cards?" },
+      { "item": "A theme song with your name in it", "ask": "How does the theme song go?" }
+    ],
+    "questions": ["What was the best episode?", "Who was the villain?", "How did they find out?"],
+    "targets": ["crying", "insult", "retire", "child", "contract", "bathroom", "vacation", "cooking", "apologize", "holiday", "celebrity", "soundeffect"]
+  },
+  {
+    "charge": "using a school bus as your private limousine",
+    "evidence": [
+      { "item": "A chandelier over the emergency exit", "ask": "Why does a bus need a chandelier?" },
+      { "item": "Forty children holding canapés", "ask": "What were the canapés?" },
+      { "item": "A juice box in a champagne bucket", "ask": "Who was the champagne bucket for?" }
+    ],
+    "questions": ["Where were you headed?", "What did the children think?", "What music was playing?"],
+    "targets": ["celebrity", "news", "city", "cheese", "jewelry", "road", "birthday", "party", "time", "clothing", "police", "luck"]
+  },
+  {
+    "charge": "cheating at chess with a trained hamster",
+    "evidence": [
+      { "item": "A knight with teeth marks", "ask": "Who has been biting the knight?" },
+      { "item": "A very small headset", "ask": "What do you say into the headset?" },
+      { "item": "A grandmaster sneezing", "ask": "What was the grandmaster allergic to?" }
+    ],
+    "questions": ["How do you signal to the hamster?", "What did your opponent notice?", "How did you train it?"],
+    "targets": ["allergy", "award", "country", "vegetable", "apologize", "math", "medicine", "clothing", "film", "expert", "noise", "prison"]
+  },
+  {
+    "charge": "adding a cooking contest to a hospital surgery",
+    "evidence": [
+      { "item": "A scalpel covered in frosting", "ask": "Why was there frosting on the scalpel?" },
+      { "item": "A nurse holding up a score of 7", "ask": "Why only a 7?" },
+      { "item": "A patient asking for seconds", "ask": "What did the patient want more of?" }
+    ],
+    "questions": ["What was on the menu?", "Who were the judges?", "How did the patient feel afterward?"],
+    "targets": ["dessert", "spice", "celebrity", "song", "insurance", "flower", "soap", "crying", "teacher", "talent", "accident", "time"]
+  },
+  {
+    "charge": "naming your baby after a fast food combo",
+    "evidence": [
+      { "item": "A birth certificate with a drink size", "ask": "What size is the baby?" },
+      { "item": "A lawyer's letter from a clown", "ask": "What did the clown's lawyer say?" },
+      { "item": "A crib shaped like a fry box", "ask": "How does a baby sleep in a fry box?" }
+    ],
+    "questions": ["What do you call the baby for short?", "What does your partner think?", "What were the other options?"],
+    "targets": ["dream", "teacher", "snack", "contest", "allergy", "vegetable", "celebrity", "brand", "love", "age", "tradition", "royalty"]
+  },
+  {
+    "charge": "moving your house six inches every night",
+    "evidence": [
+      { "item": "A very long extension cord", "ask": "What is the extension cord plugged into?" },
+      { "item": "A confused mail carrier", "ask": "What do you tell the mail carrier?" },
+      { "item": "A neighbor who now has no driveway", "ask": "Where does the neighbor park now?" }
+    ],
+    "questions": ["How do you move it?", "Where is it going?", "When did your neighbor notice?"],
+    "targets": ["tool", "water", "vehicle", "noise", "time", "basement", "duration", "family", "police", "pet", "map", "apologize"]
+  },
+  {
+    "charge": "turning a courtroom into an escape room",
+    "evidence": [
+      { "item": "A gavel with a combination lock", "ask": "Who knows the combination?" },
+      { "item": "A jury that has been here since May", "ask": "What have the jurors done since May?" },
+      { "item": "A judge holding half a map", "ask": "Who has the other half of the map?" }
+    ],
+    "questions": ["What is the first clue?", "Has anyone got out?", "What do the jurors eat?"],
+    "targets": ["breakfast", "snack", "math", "time", "film", "scared", "bathroom", "crying", "toy", "secret", "prison", "thank"]
+  },
+  {
+    "charge": "stealing one left shoe from every guest at a party",
+    "evidence": [
+      { "item": "A sack that smells terrible", "ask": "What do you do about the smell?" },
+      { "item": "A ransom note: \"I have them all\"", "ask": "What did you want in return?" },
+      { "item": "Forty people hopping home", "ask": "How did they all get home?" }
+    ],
+    "questions": ["Why only the left ones?", "What were you going to do with them?", "How did you get out of there?"],
+    "targets": ["brand", "musician", "vehicle", "color", "friend", "snack", "injury", "day", "dancing", "bag", "birthday", "sport"]
+  },
+  {
+    "charge": "pretending to be a statue to live in a museum",
+    "evidence": [
+      { "item": "Silver paint in the staff shower", "ask": "Who else uses the staff shower?" },
+      { "item": "A toothbrush behind a vase", "ask": "Which vase is the toothbrush behind?" },
+      { "item": "A plaque: \"Man, Resting\"", "ask": "What made the man need a rest?" }
+    ],
+    "questions": ["What did you do after closing?", "What if you had to sneeze?", "Who nearly caught you?"],
+    "targets": ["bathroom", "sleep", "snack", "history", "scared", "cold", "child", "clothing", "noise", "camping", "film", "duration"]
+  },
+  {
+    "charge": "smuggling cheese inside a cello",
+    "evidence": [
+      { "item": "A solo that smells of blue cheese", "ask": "What does the solo sound like?" },
+      { "item": "A customs dog in love", "ask": "What happened to the dog?" },
+      { "item": "An audience holding crackers", "ask": "Who gave the audience crackers?" }
+    ],
+    "questions": ["Where did you get the cheese?", "What did you play at the concert?", "How did the dog find out?"],
+    "targets": ["country", "alcohol", "airport", "insurance", "song", "family", "scared", "police", "luck", "talent", "weather", "clothing"]
+  },
+  {
+    "charge": "replacing the mayor's speech with a breakup letter",
+    "evidence": [
+      { "item": "A podium covered in tissues", "ask": "Who used all those tissues?" },
+      { "item": "The line \"it is the roads, not you\"", "ask": "What is wrong with the roads?" },
+      { "item": "A crowd chanting \"you deserve better\"", "ask": "What does the town deserve?" }
+    ],
+    "questions": ["What did the letter say?", "Who was it written for?", "How did the mayor react?"],
+    "targets": ["luck", "song", "gift", "friend", "quote", "month", "pet", "crying", "family", "weather", "drink", "news"]
+  },
+  {
+    "charge": "teaching yoga to people stuck in an elevator",
+    "evidence": [
+      { "item": "Nine mats and one emergency phone", "ask": "Who brings nine mats into an elevator?" },
+      { "item": "A scented candle", "ask": "Who lit a candle in there?" },
+      { "item": "A repairman in tree pose", "ask": "What did the repairman fix?" }
+    ],
+    "questions": ["How long were you in there?", "What was the hardest pose?", "Who panicked first?"],
+    "targets": ["snack", "breakfast", "bathroom", "scared", "smell", "sing", "coworker", "clothing", "injury", "compliment", "camping", "animal"]
+  },
+  {
+    "charge": "selling tickets to watch paint dry",
+    "evidence": [
+      { "item": "A sold-out sign", "ask": "How did you sell out?" },
+      { "item": "A fan wearing a \"Coat Two\" shirt", "ask": "What did the fan think of Coat One?" },
+      { "item": "A VIP ladder", "ask": "What do VIPs get on the ladder?" }
+    ],
+    "questions": ["What is the best moment of the show?", "Who comes to see it?", "What went wrong on opening night?"],
+    "targets": ["smell", "weather", "gym", "snack", "musician", "sleep", "room", "insect", "crying", "callart", "duration", "bet"]
+  },
+  {
+    "charge": "hosting a wedding for two vending machines",
+    "evidence": [
+      { "item": "A veil on a coin slot", "ask": "Who picked the veil?" },
+      { "item": "Vows in exact change", "ask": "What did they promise each other?" },
+      { "item": "A jealous coffee machine", "ask": "What did the coffee machine do?" }
+    ],
+    "questions": ["How did they meet?", "Who gave a speech?", "Where is the honeymoon?"],
+    "targets": ["snack", "taxes", "country", "crying", "coworker", "contract", "noise", "song", "robot", "apologize", "dancing", "family"]
+  },
+  {
+    "charge": "running a spa for raccoons out of your garage",
+    "evidence": [
+      { "item": "Tiny cucumber slices", "ask": "Who slices the cucumber?" },
+      { "item": "A guest book signed in paw prints", "ask": "What did the best review say?" },
+      { "item": "A garbage can marked \"BUFFET\"", "ask": "What is on the buffet?" }
+    ],
+    "questions": ["What does a full treatment include?", "How did word get around?", "What do the neighbors say?"],
+    "targets": ["song", "money", "gift", "night", "farm", "vegetable", "jewelry", "medicine", "soap", "clothing", "vehicle", "sleep"]
+  },
+  {
+    "charge": "hiring an actor to attend your family dinners as you",
+    "evidence": [
+      { "item": "A script with \"laugh at Dad's joke\"", "ask": "What is Dad's joke?" },
+      { "item": "An actor now mentioned in the will", "ask": "Why is the actor in the will?" },
+      { "item": "A tie you never wore", "ask": "Why did you never wear the tie?" }
+    ],
+    "questions": ["What did the actor do wrong?", "Where were you instead?", "How long did it take them to notice?"],
+    "targets": ["film", "meat", "pastjob", "allergy", "holiday", "impression", "insult", "jewelry", "contract", "sport", "crying", "bread"]
+  },
+  {
+    "charge": "making a city's traffic lights blink to a disco beat",
+    "evidence": [
+      { "item": "A mirror ball on a crane", "ask": "How did you get it onto a crane?" },
+      { "item": "A bus driver doing the splits", "ask": "What did you say to the bus driver?" },
+      { "item": "A petition for \"one more song\"", "ask": "What was the one more song?" }
+    ],
+    "questions": ["What song did you pick?", "What happened at the main junction?", "How did the police respond?"],
+    "targets": ["alcohol", "news", "decade", "injury", "road", "pet", "noise", "time", "compliment", "vacation", "phone", "musician"]
+  },
+  {
+    "charge": "faking a dinosaur fossil out of chicken bones",
+    "evidence": [
+      { "item": "A 40-piece bucket, empty", "ask": "Who ate the 40 pieces?" },
+      { "item": "A skeleton with a wishbone", "ask": "What did you wish for on the wishbone?" },
+      { "item": "A scientist asking for hot sauce", "ask": "What did you tell the scientist?" }
+    ],
+    "questions": ["What did you name it?", "How big was it when it was alive?", "Who believed you?"],
+    "targets": ["brand", "glue", "social", "dream", "camping", "history", "noise", "soundeffect", "child", "luck", "film", "teacher"]
+  },
+  {
+    "charge": "living in a blanket fort inside city hall",
+    "evidence": [
+      { "item": "A sofa missing all its cushions", "ask": "Whose sofa was it?" },
+      { "item": "A password: \"no mayors\"", "ask": "Who came up with the password?" },
+      { "item": "A flashlight and a budget report", "ask": "What does the budget report say?" }
+    ],
+    "questions": ["Who is allowed in?", "What do you do in there all day?", "What happened when the mayor came?"],
+    "targets": ["sleep", "snack", "childhood", "holiday", "book", "pet", "scared", "toy", "rule", "clothing", "friend", "weather"]
+  },
+  {
+    "charge": "swapping all the hymns for heavy metal",
+    "evidence": [
+      { "item": "An organ with a flame decal", "ask": "Who added the flames?" },
+      { "item": "A choir with neck injuries", "ask": "How did the choir hurt their necks?" },
+      { "item": "A vicar's leather waistcoat", "ask": "Where did the vicar buy it?" }
+    ],
+    "questions": ["How did the first song go down?", "What did the vicar say?", "Where did you find the band?"],
+    "targets": ["social", "sing", "family", "bird", "age", "holiday", "scared", "thank", "dancing", "doctor", "quote", "drink"]
+  },
+  {
+    "charge": "running an underground pigeon racing ring",
+    "evidence": [
+      { "item": "A pigeon with a sponsor", "ask": "Who sponsors a pigeon?" },
+      { "item": "A tiny finish line", "ask": "Who built the finish line?" },
+      { "item": "A statue covered in evidence", "ask": "What happened to the statue?" }
+    ],
+    "questions": ["Which one is your best racer?", "How do you train them?", "Who do you owe money to?"],
+    "targets": ["bank", "bread", "weather", "retire", "celebrity", "vehicle", "sport", "medicine", "luck", "prison", "brand", "family"]
+  },
+  {
+    "charge": "adopting a robot vacuum as your legal son",
+    "evidence": [
+      { "item": "A bedtime story about dust", "ask": "How does the story end?" },
+      { "item": "A school application", "ask": "What did you write on the application?" },
+      { "item": "A birthday cake it could not climb", "ask": "What did he do about the cake?" }
+    ],
+    "questions": ["What was his first word?", "How is he doing with other children?", "What do you want for his future?"],
+    "targets": ["friend", "furniture", "pet", "age", "doctor", "dancing", "dessert", "crying", "love", "toy", "dream", "soundeffect"]
+  },
+  {
+    "charge": "charging strangers to use your bathroom as a resort",
+    "evidence": [
+      { "item": "A towel folded into a swan", "ask": "Who folds the swans?" },
+      { "item": "A brochure calling it \"The Basin\"", "ask": "Why is it called \"The Basin\"?" },
+      { "item": "A two-week waiting list", "ask": "Who is on the waiting list?" }
+    ],
+    "questions": ["What does the deluxe package include?", "Who was your worst guest?", "What do you do about noise?"],
+    "targets": ["song", "holiday", "country", "drink", "celebrity", "soap", "flower", "thank", "clothing", "color", "rule", "love"]
+  },
+  {
+    "charge": "crashing a royal banquet dressed as a lampshade",
+    "evidence": [
+      { "item": "A bulb still in your hat", "ask": "Why was the bulb still in?" },
+      { "item": "A duchess who tried to turn you off", "ask": "What did you say to the duchess?" },
+      { "item": "A pocket full of dinner rolls", "ask": "Who were the rolls for?" }
+    ],
+    "questions": ["How did you get past the guards?", "Where did you stand?", "What did you hear?"],
+    "targets": ["secret", "furniture", "meat", "noise", "alcohol", "country", "dancing", "compliment", "art", "injury", "scared", "vehicle"]
+  },
+  {
+    "charge": "writing fake fortunes for a cookie factory",
+    "evidence": [
+      { "item": "A fortune reading \"behind you\"", "ask": "What was behind them?" },
+      { "item": "\"Lucky numbers\" that ring your phone", "ask": "Who called you?" },
+      { "item": "A customer who quit his job", "ask": "What does the customer do now?" }
+    ],
+    "questions": ["What was the best one you wrote?", "What happened to the customer?", "Why did you start doing it?"],
+    "targets": ["advice", "love", "bored", "luck", "scared", "animal", "boss", "taxes", "apologize", "vacation", "restaurant", "family"]
+  },
+  {
+    "charge": "stopping a parade to look for your contact lens",
+    "evidence": [
+      { "item": "Three hundred people on their knees", "ask": "How did you get 300 people to help?" },
+      { "item": "A tuba used as a flashlight", "ask": "What did the tuba player say?" },
+      { "item": "An inflatable whale, slowly landing", "ask": "Where did the whale land?" }
+    ],
+    "questions": ["Where were you standing?", "What did the marching band do?", "How did you finally find it?"],
+    "targets": ["holiday", "color", "news", "animal", "weather", "child", "duration", "injury", "thank", "apologize", "vehicle", "doctor"]
+  },
+  {
+    "charge": "stealing the letter E from every sign in town",
+    "evidence": [
+      { "item": "A shed full of plastic letters", "ask": "What else is in the shed?" },
+      { "item": "A \"CAF\" with no customers", "ask": "What happened to the café?" },
+      { "item": "A love note missing its vowels", "ask": "What did the love note say?" }
+    ],
+    "questions": ["Which sign was the hardest?", "What are you spelling?", "Who was the love note for?"],
+    "targets": ["tool", "ex", "teacher", "night", "coffee", "bank", "brand", "vehicle", "math", "bored", "book", "apologize"]
+  },
+  {
+    "charge": "faking an accent for eleven years at work",
+    "evidence": [
+      { "item": "A map with a pin in the wrong place", "ask": "Why is the pin in the wrong place?" },
+      { "item": "A dictionary with coffee stains", "ask": "Which word did you look up most?" },
+      { "item": "A coworker who learned it from you", "ask": "What did you teach your coworker?" }
+    ],
+    "questions": ["Where did you say you were from?", "Do the accent for us.", "When did you nearly slip up?"],
+    "targets": ["weather", "meat", "family", "secret", "party", "childhood", "film", "animal", "holiday", "apologize", "alcohol", "sport"]
+  },
+  {
+    "charge": "opening a zoo with only one goose",
+    "evidence": [
+      { "item": "A map with 14 arrows to the goose", "ask": "Where do the 14 arrows go?" },
+      { "item": "A gift shop selling bread", "ask": "Why does the gift shop sell bread?" },
+      { "item": "A goose on its lunch break", "ask": "What does the goose do at lunch?" }
+    ],
+    "questions": ["What do visitors see first?", "How does the goose feel about it?", "What did the refunds say?"],
+    "targets": ["bank", "child", "injury", "soundeffect", "scared", "compliment", "hungry", "color", "insult", "water", "photo", "weather"]
+  },
+  {
+    "charge": "convincing your office that you have a twin",
+    "evidence": [
+      { "item": "Two name tags, one in lipstick", "ask": "Why does one tag have lipstick?" },
+      { "item": "A fake mustache in your drawer", "ask": "When do you wear the mustache?" },
+      { "item": "A joint birthday card", "ask": "Who gave you the joint card?" }
+    ],
+    "questions": ["What is your twin like?", "When did they appear together?", "Who believed it the longest?"],
+    "targets": ["clothing", "coworker", "insult", "age", "childhood", "award", "taxes", "ex", "hobby", "scared", "bathroom", "party"]
+  },
+  {
+    "charge": "turning your neighbor's pool into soup",
+    "evidence": [
+      { "item": "An eight-foot ladle", "ask": "Who made the ladle?" },
+      { "item": "Croutons in the filter", "ask": "How did croutons get in the filter?" },
+      { "item": "A swimmer asking for salt", "ask": "What did you say to the swimmer?" }
+    ],
+    "questions": ["What was the recipe?", "How did you heat it?", "When did your neighbor find out?"],
+    "targets": ["vegetable", "smell", "bread", "meat", "apologize", "family", "cold", "restaurant", "tool", "time", "season", "bignumber"]
+  },
+  {
+    "charge": "putting a dance floor in a submarine",
+    "evidence": [
+      { "item": "A periscope with a disco ball", "ask": "What do you see through the periscope?" },
+      { "item": "A log entry: \"sank to the beat\"", "ask": "Who writes the ship's log?" },
+      { "item": "A captain with sore feet", "ask": "What did the captain dance to?" }
+    ],
+    "questions": ["How did you get it on board?", "What did the captain say?", "What was the first song?"],
+    "targets": ["wedding", "decade", "meat", "alcohol", "noise", "tool", "secret", "injury", "clothing", "sleep", "musician", "promise"]
+  },
+  {
+    "charge": "selling your town to a cruise company",
+    "evidence": [
+      { "item": "A lighthouse with a price tag", "ask": "How much is the lighthouse?" },
+      { "item": "A mayor in a captain's hat", "ask": "Who gave the mayor the hat?" },
+      { "item": "Tourists in your living room", "ask": "What are they doing in your living room?" }
+    ],
+    "questions": ["What did you get for it?", "What did you tell people?", "What are the tourists like?"],
+    "targets": ["dream", "country", "neighbor", "contract", "gift", "snack", "weather", "noise", "photo", "furniture", "bathroom", "crying"]
+  },
+  {
+    "charge": "teaching cats to unionize",
+    "evidence": [
+      { "item": "A picket sign with claw marks", "ask": "Who made the picket sign?" },
+      { "item": "A list of demands: \"more boxes\"", "ask": "Why do they need more boxes?" },
+      { "item": "A hiss recorded as a vote", "ask": "What were they voting on?" }
+    ],
+    "questions": ["What do they want?", "Who is the leader?", "How do you run a meeting?"],
+    "targets": ["meat", "sleep", "boss", "toy", "soundeffect", "retire", "insult", "furniture", "contract", "politician", "time", "promise"]
+  },
+  {
+    "charge": "winning a baking show with a cake from the store",
+    "evidence": [
+      { "item": "A price sticker on the icing", "ask": "What did the sticker say?" },
+      { "item": "A judge asking for the recipe", "ask": "What did you tell the judge?" },
+      { "item": "Flour thrown on for effect", "ask": "Where did you throw the flour?" }
+    ],
+    "questions": ["How did you make it?", "What did the judges love most?", "What did the other bakers do?"],
+    "targets": ["brand", "fruit", "family", "crying", "talent", "celebrity", "lesson", "luck", "clothing", "accident", "childhood", "secret"]
+  },
+  {
+    "charge": "hiding a llama in your college dorm",
+    "evidence": [
+      { "item": "A student ID with long eyelashes", "ask": "How did you take the ID photo?" },
+      { "item": "A chewed exam", "ask": "Which exam did it chew?" },
+      { "item": "A hall that smells of hay", "ask": "How do you explain the hay?" }
+    ],
+    "questions": ["What do your roommates think?", "What is the llama studying?", "What happened during the inspection?"],
+    "targets": ["party", "math", "furniture", "award", "drink", "clothing", "contract", "sleep", "family", "noise", "breakfast", "vehicle"]
+  },
+  {
+    "charge": "running a taxi service with a shopping cart",
+    "evidence": [
+      { "item": "A meter made from an egg timer", "ask": "What does the egg timer do?" },
+      { "item": "A seat belt made of sausages", "ask": "How strong is a sausage?" },
+      { "item": "A five-star review: \"bumpy\"", "ask": "Who called it \"bumpy\"?" }
+    ],
+    "questions": ["Where did your first ride go?", "What do you charge?", "What was your worst trip?"],
+    "targets": ["snack", "weather", "injury", "shop", "celebrity", "road", "song", "police", "animal", "safety", "sport", "time"]
+  },
+  {
+    "charge": "putting googly eyes on every painting in a gallery",
+    "evidence": [
+      { "item": "A glue stick shaped like a finger", "ask": "Where did you get the glue stick?" },
+      { "item": "A portrait that now looks surprised", "ask": "What was the portrait surprised by?" },
+      { "item": "A record number of visitors", "ask": "Why did so many people come?" }
+    ],
+    "questions": ["Which one is your favorite?", "How did you get past security?", "What did the critics say?"],
+    "targets": ["history", "birthday", "callart", "child", "scared", "animal", "insult", "night", "quote", "clothing", "shop", "talent"]
+  },
+  {
+    "charge": "selling \"authentic\" moon rocks from your driveway",
+    "evidence": [
+      { "item": "A bag of garden gravel", "ask": "Where did the bag of gravel come from?" },
+      { "item": "A space suit made of oven foil", "ask": "How did the foil suit hold up?" },
+      { "item": "A certificate signed \"The Moon\"", "ask": "How did the Moon sign it?" }
+    ],
+    "questions": ["How did you get to the moon?", "What does it smell like up there?", "Who is your best customer?"],
+    "targets": ["vehicle", "cheese", "duration", "contract", "child", "cold", "expert", "snack", "scared", "government", "neighbor", "promise"]
+  },
+  {
+    "charge": "refereeing a soccer match without knowing the rules",
+    "evidence": [
+      { "item": "A red card shown to a cloud", "ask": "What did the cloud do?" },
+      { "item": "A whistle full of gum", "ask": "How did gum get in the whistle?" },
+      { "item": "A final score of \"purple\"", "ask": "Who won if the score was \"purple\"?" }
+    ],
+    "questions": ["What was the first foul?", "Which player argued the most?", "How did you get the job?"],
+    "targets": ["snack", "animal", "insult", "family", "injury", "country", "blame", "weather", "clothing", "apologize", "retire", "boss"]
+  },
+  {
+    "charge": "building a roller coaster in a retirement village",
+    "evidence": [
+      { "item": "A sign: \"you must be this old to ride\"", "ask": "How old is old enough?" },
+      { "item": "Dentures at the bottom of the loop", "ask": "Whose dentures are they?" },
+      { "item": "A line that starts at 5 a.m.", "ask": "What do they talk about in line at 5 a.m.?" }
+    ],
+    "questions": ["Who rode it first?", "What do you do about the loop?", "What did the families say?"],
+    "targets": ["birthday", "tool", "injury", "doctor", "noise", "scared", "friend", "love", "insurance", "sleep", "hobby", "breakfast"]
+  },
+  {
+    "charge": "replacing the national anthem with your ringtone",
+    "evidence": [
+      { "item": "Eighty thousand confused fans", "ask": "What did you say to 80,000 fans?" },
+      { "item": "A soldier dancing at attention", "ask": "What moves did the soldier do?" },
+      { "item": "Eleven missed calls from your mother", "ask": "Why did your mother call 11 times?" }
+    ],
+    "questions": ["How does it go?", "What did the players do?", "What did your mother want?"],
+    "targets": ["love", "fastfood", "sport", "fire", "celebrity", "breakfast", "crying", "apologize", "instrument", "politician", "accident", "decade"]
+  },
+  {
+    "charge": "pretending your cat is a visiting ambassador",
+    "evidence": [
+      { "item": "A tiny red carpet", "ask": "Who rolled out the carpet?" },
+      { "item": "A treaty with a paw print", "ask": "What is in the treaty?" },
+      { "item": "A seat at the head of the table", "ask": "Who sat next to the cat?" }
+    ],
+    "questions": ["Which country is the cat from?", "What was served at the dinner?", "What did the cat agree to?"],
+    "targets": ["bird", "alcohol", "meat", "clothing", "politician", "weapon", "soundeffect", "airport", "furniture", "gift", "royalty", "compliment"]
+  },
+  {
+    "charge": "starting a rumor that the lake has a monster",
+    "evidence": [
+      { "item": "A canoe with a papier-mâché neck", "ask": "How did you make the neck?" },
+      { "item": "A T-shirt stand, already open", "ask": "Why was the stand open so early?" },
+      { "item": "A blurry photo of your elbow", "ask": "How did your elbow get in the photo?" }
+    ],
+    "questions": ["What does it look like?", "Who saw it first?", "How are T-shirt sales?"],
+    "targets": ["insurance", "weather", "color", "meat", "news", "big", "glue", "time", "soundeffect", "animal", "vacation", "child"]
+  },
+  {
+    "charge": "holding a two-day meeting that should have been an email",
+    "evidence": [
+      { "item": "Slide 412 of 900", "ask": "What was on slide 411?" },
+      { "item": "A sleeping bag under the table", "ask": "Who slept under the table?" },
+      { "item": "A pizza crust used as a pointer", "ask": "What were you pointing at?" }
+    ],
+    "questions": ["What was the meeting about?", "What happened overnight?", "Who tried to leave?"],
+    "targets": ["coworker", "vacation", "bathroom", "coffee", "crying", "snack", "birthday", "clothing", "bet", "insult", "dream", "family"]
+  },
+  {
+    "charge": "installing a doorbell that plays opera for ten minutes",
+    "evidence": [
+      { "item": "A soprano on your payroll", "ask": "What do you pay the soprano?" },
+      { "item": "A delivery driver in tears", "ask": "What was the driver delivering?" },
+      { "item": "A dog that now sings", "ask": "Which part does the dog sing?" }
+    ],
+    "questions": ["What does it sound like?", "What did the delivery driver say?", "How did the neighbors react?"],
+    "targets": ["retire", "love", "contract", "time", "police", "clothing", "talent", "country", "sleep", "compliment", "gift", "dessert"]
+  },
+  {
+    "charge": "entering your grandmother in an arm wrestling league",
+    "evidence": [
+      { "item": "A cardigan with torn sleeves", "ask": "What tore the sleeves?" },
+      { "item": "A nickname: \"The Hip\"", "ask": "How did she get the nickname?" },
+      { "item": "A bowl of very hard candy", "ask": "What is the candy for?" }
+    ],
+    "questions": ["How does she train?", "Who was her toughest opponent?", "What did she do with the winnings?"],
+    "targets": ["soundeffect", "injury", "party", "vegetable", "childhood", "jewelry", "animal", "song", "bet", "doctor", "vehicle", "cooking"]
+  },
+  {
+    "charge": "smuggling a sofa into a movie theater",
+    "evidence": [
+      { "item": "Popcorn between the cushions", "ask": "What did you find between the cushions?" },
+      { "item": "A ticket stub that says \"x4\"", "ask": "Why did you pay for four?" },
+      { "item": "A coat big enough for six people", "ask": "Who was under the coat with you?" }
+    ],
+    "questions": ["How did you get it past the door?", "What were you watching?", "What did the people behind you say?"],
+    "targets": ["holiday", "celebrity", "doctor", "friend", "sleep", "clothing", "vehicle", "contest", "color", "love", "injury", "apologize"]
+  },
+  {
+    "charge": "convincing tourists that your shed is a famous castle",
+    "evidence": [
+      { "item": "A moat made of paddling pools", "ask": "What lives in the moat?" },
+      { "item": "A knight in a colander", "ask": "Where did the knight get the colander?" },
+      { "item": "A guided tour lasting four minutes", "ask": "What happens in minute four?" }
+    ],
+    "questions": ["Who was the first king?", "What is in the dungeon?", "What did visitors complain about?"],
+    "targets": ["history", "tool", "flower", "weapon", "taxes", "scared", "country", "insect", "neighbor", "weather", "bread", "impression"]
+  },
+  {
+    "charge": "broadcasting your snoring as a relaxation podcast",
+    "evidence": [
+      { "item": "A microphone taped to a pillow", "ask": "Who taped the microphone on?" },
+      { "item": "Four million downloads", "ask": "Who are the four million people?" },
+      { "item": "A sponsor that sells earplugs", "ask": "What did you say in the ad?" }
+    ],
+    "questions": ["How did it start?", "What do fans say to you?", "What is different about season two?"],
+    "targets": ["dream", "award", "doctor", "impression", "water", "pet", "celebrity", "ex", "phone", "love", "brand", "talent"]
+  },
+  {
+    "charge": "taking a cardboard cutout as your date for a year",
+    "evidence": [
+      { "item": "A restaurant bill for one and a half", "ask": "What did the other half order?" },
+      { "item": "A cutout with sunburn", "ask": "How did you get sunburned together?" },
+      { "item": "An anniversary card, blank inside", "ask": "What did you want it to say?" }
+    ],
+    "questions": ["How did you two meet?", "What did your friends say?", "What was your worst fight about?"],
+    "targets": ["celebrity", "love", "weather", "vacation", "gift", "meat", "crying", "ex", "bored", "dancing", "jewelry", "vehicle"]
+  }
+]

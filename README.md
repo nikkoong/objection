@@ -1,167 +1,106 @@
-# OBJECTION! — Multiplayer Web Game
+# OBJECTION!
 
-Fast-paced courtroom improv party game. No accounts, no downloads: just open a link on your phone.
+A courtroom improv party game for 3 to 8 players, one phone each. No accounts, no downloads.
 
-**OBJECTION!** is a party game where lawyers try to secretly manipulate a witness into saying or doing something, while other lawyers can interrupt with **OBJECTIONS**.
-
----
-
-## THE IDEA
-
-- One player is the **Witness**, put on the stand in an absurd courtroom scenario. Their phone is the game controller.
-- Everyone else is a **Lawyer**, each holding a secret Target card.
-- Lawyers question the Witness one at a time, clockwise.
-- Any lawyer can spend an **Objection Token** at any moment to yell **"OBJECTION!"** — the timer auto-pauses while the Witness rules.
-- The Witness decides: **Sustained** (turn rotates) or **Dismissed** (objector loses another token).
-- First lawyer whose target gets triggered wins the round. If the timer runs out — no one scores.
+One player is the **Witness**, accused of something ridiculous. Everyone else is a **Lawyer** with a secret target, such as "mention a family member". Lawyers try to make the Witness say it. The Witness tries to work out what each Lawyer is after.
 
 ---
 
-## QUICK START (local)
+## HOW TO PLAY
+
+1. The Witness reads the charge and the evidence out loud.
+2. Lawyers take turns asking about the evidence, against a clock. **Stuck? Tap a piece of evidence** to get a question about it.
+3. If the Witness does your target on your turn, tap **They said it!** It counts unless most of the others vote no. **+2 points.** If they do vote it down, the Witness gets 1 point, since your target is now out.
+4. If time runs out, or the Lawyer taps **No more questions**, the Witness picks what that Lawyer was after from six choices. **+1 point** if right. The other Lawyers can guess along for pride, not points.
+5. When every Lawyer has asked, the next player takes the stand.
+
+Everyone is the Witness equally often, then the highest score wins. If scores are tied, more correct guesses wins; if those are tied too, the win is shared. Everyone also gets a title, such as Smooth talker or Poker face.
+
+A target you've had before won't come back to you in the same game, as long as there's another one free.
+
+### Objections
+
+Each Lawyer has one objection per case. Pick a reason: leading, relevance, vague, speculation or compound. The clock stops while the other Lawyers vote (with 3 players, the Witness decides).
+
+- **Sustained:** the asking Lawyer loses 10 seconds.
+- **Overruled:** they gain 10 seconds.
+
+### Turn length
+
+| Players | Seconds per turn | Times each player is Witness | Turns in a game |
+|---|---|---|---|
+| 3 | 60 | 2 | 12 |
+| 4 | 60 | 1 | 12 |
+| 5 | 45 | 1 | 20 |
+| 6 | 45 | 1 | 30 |
+| 7 | 45 | 1 | 42 |
+| 8 | 45 | 1 | 56 |
+
+### Dropping out
+
+Refreshing or losing signal puts you back in your seat. If you're gone longer than 45 seconds during a game, it goes on without you. In the lobby you have 10 minutes, so there's time to text the invite. If the host is away, the next player gets the host's buttons until they're back. Join again with the same name and code to get your score and seat back.
+
+---
+
+## RUN IT
 
 ```bash
 npm install
 npm run dev
 ```
 
-- Server: `http://localhost:3001`
-- Client: `http://localhost:5173`
+Open `http://localhost:5173`. On a phone on the same Wi-Fi, use your computer's address, such as `http://192.168.1.X:5173`. `npm run dev` makes the game reachable by other devices on your network.
 
-On mobile: use your machine's local IP, e.g. `http://192.168.1.X:5173`
+### Test it on your own
 
----
-
-## DEPLOY TO RENDER (recommended)
-
-1. Push this repo to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com), connect the repo.
-3. Render will auto-detect `render.yaml` and use:
-   - **Build:** `npm install --include=dev && npm run build`
-   - **Start:** `npm start`
-   - **Env:** `NODE_ENV=production`
-4. Your game is live. Share the URL with players.
-
-> The free tier spins down after inactivity — the first player to open the link may wait ~30s for a cold start.
-
----
-
-## HOW TO PLAY
-
-### Setup
-- Minimum 3 players (recommended 4–8).
-- One player creates a room, shares the 4-character room code.
-- Host picks the round timer: **Auto** (1 min per lawyer, computed automatically) or a manual preset (1–6 min).
-- Host starts the game — roles are assigned automatically.
-
-### Roles
-| Role | Count | Job |
-|------|-------|-----|
-| Witness | 1 | Answer questions; survive the timer |
-| Lawyer | Everyone else | Make the Witness trigger your secret Target |
-
-### Round flow
-1. Witness reads the Scenario aloud.
-2. Witness starts the timer.
-3. Lawyers ask questions **one at a time**, clockwise.
-4. **At any point** before the Witness answers, a lawyer can spend a token and call **OBJECTION!** — they must name the type immediately. The timer **auto-pauses** until the Witness rules.
-5. Witness rules: **Sustained** → turn rotates. **Dismissed** → objector loses another token. The timer auto-resumes.
-6. If a Lawyer's target gets triggered → reveal it. Lawyer +1, Witness +1. Round ends.
-7. If the timer runs out → no points. Round ends.
-8. The outgoing Witness controls "Next Round" at the round-end screen. The Witness role rotates clockwise.
-
-### The five objections
-| Type | Reason |
-|------|--------|
-| **Leading** | You suggested the answer |
-| **Relevance** | Nothing to do with the case |
-| **Vague** | Question is unclear |
-| **Speculation** | Asking the witness to guess |
-| **Compound** | Multiple questions at once |
-
-### Scoring
-| Event | Points |
-|-------|--------|
-| Lawyer reveals target | Lawyer +1, Witness +1 |
-| Timer runs out | No points |
-| Objection dismissed | Objector loses 1 extra token |
-
-Each lawyer starts with **3 objection tokens** by default (4 in games with 5+ players).
-
-First to **7 points** wins the game.
-
----
-
-## THE WITNESS CONTROLLER
-
-The Witness's phone runs the round — no host dashboard needed:
-
-- **Timer controls** — start / pause / reset. The timer auto-pauses whenever an objection is raised, and auto-resumes after the Witness rules.
-- **Next Lawyer** — advances the turn clockwise after the witness answers.
-- **Objection rulings** — a full-screen **OBJECTION!** overlay appears with Sustained / Dismissed.
-- **End Round Early** — ends the round with no points.
-
----
-
-## STAYING CONNECTED
-
-- Your identity is stored in the browser, so **refreshing the page or losing connection auto-rejoins you** to your room with your score, tokens, and secret target intact (30-second reconnect window).
-- If you leave mid-game, your slot is preserved — you can **rejoin by typing the same name**.
-- If the Witness disconnects mid-round, the round ends safely with no points.
-
----
-
-## CUSTOMIZING CONTENT
-
-All cards live in `server/config/`. No code changes needed — just edit JSON and restart.
-
-| File | Contains |
-|------|----------|
-| `scenarios.json` | Courtroom scenario strings (array) |
-| `targets.json` | Secret target card strings (array) |
-
-All balance values (token counts, timer bounds, scoring, player limits) are in `server/config/gameConfig.json`.
-
----
-
-## PROJECT STRUCTURE
-
-```
-objection/
-├── server/
-│   ├── index.js              # Express + Socket.io, all event handlers
-│   ├── gameState.js          # In-memory room state, all game logic
-│   └── config/
-│       ├── gameConfig.json   # Token counts, scoring, timer, player limits
-│       ├── scenarios.json    # Scenario cards
-│       └── targets.json      # Target cards
-├── client/
-│   └── src/
-│       ├── App.jsx           # Phase-based router
-│       ├── socket.js         # Socket.io client (auto-connect, reconnect)
-│       ├── config/
-│       │   └── gameConfig.js # Client timer presets (mirror of server config)
-│       ├── context/
-│       │   └── GameContext.jsx  # All socket state & actions
-│       └── components/
-│           ├── Landing.jsx
-│           ├── WaitingRoom.jsx
-│           ├── WitnessView.jsx
-│           ├── LawyerView.jsx
-│           ├── RoundEnd.jsx
-│           ├── HowToPlay.jsx
-│           ├── ObjectionsFAQ.jsx
-│           ├── Scoreboard.jsx
-│           └── Timer.jsx
-├── render.yaml               # Render deploy config
-├── HOSTING.md                # Hosting options comparison
-└── EDGE_CASES.md             # Production edge case audit
-```
-
----
-
-## PRODUCTION BUILD (manual)
+Open three tabs at `http://localhost:5173` and join the same game from each. While you're developing, every tab is a separate player and keeps its seat when you refresh. Open new tabs rather than duplicating one, because a duplicate copies the player too. In the real build, a browser is one player however many tabs it has.
 
 ```bash
-npm run build   # builds client → client/dist/
-npm start       # serves everything on PORT (default 3001)
+npm test               # rules, rejoining and a live-server game
+npm run sim -- 20000   # simulated win rate by seat, for 3 to 8 players
+npm run build          # builds the client into client/dist/
+npm start              # serves everything on PORT (default 3001)
 ```
+
+To deploy, connect the repo to a [Render](https://render.com) web service; it reads `render.yaml`. Other options are in [HOSTING.md](HOSTING.md).
+
+---
+
+## CHANGE THE CONTENT
+
+Edit the JSON in `server/config/` and restart.
+
+- **`cases.json`**: 100 cases, each with a charge, 3 pieces of evidence (each with a question to ask about it), 3 general questions and the names of 12 targets that suit it.
+- **`targets.json`**: the 149 targets the cases share. Changing a target here changes it in every case that uses it.
+- **`gameConfig.json`**: turn length, player limits, points and objection time.
+
+When you pick targets for a case, choose ones that:
+
+- **come up naturally:** the charge, evidence or questions give a Lawyer a way there
+- **aren't automatic:** skip "name a fruit" for a lemonade seller
+- **don't overlap:** skip "a family member" next to "a child", or the six choices get confusing
+
+---
+
+## HOW IT'S BUILT
+
+```
+server/
+  game.js          All the rules. No networking, so it's easy to test.
+  index.js         Express and Socket.io: passes player actions to game.js
+  config/          Cases and settings
+  tools/seatSim.js Checks that no seat has an advantage
+  test/
+client/src/
+  useGame.jsx      The connection and the current game
+  useAtmosphere.js When to play sounds, buzz and keep the screen awake
+  sound.js         The sounds, made in the browser with no audio files
+  App.jsx          Picks the screen
+  screens/         Home, Lobby, Courtroom, CaseEnd, Verdict
+  parts/           Shared pieces
+  index.css        All the styling
+```
+
+The server runs the game and the clock. It sends each player only what they're allowed to see, so nobody can find another Lawyer's target in the browser tools.
+
+The background color tells you your role: yellow is your turn, blue is the Witness, cream is listening, red is an objection and green is a claim.
