@@ -37,8 +37,8 @@ For a party game played occasionally, **AWS is overkill**.
 - Git push → auto-deploy (push to `main`, it redeploys in ~2 min)
 - WebSockets work out of the box — no configuration needed
 - No credit card required to start
-- The only downside: the server sleeps after 15 minutes of inactivity and takes ~30 seconds
-  to wake up on first connection. For a party game where someone opens it right before
+- The only downside: the server sleeps after 15 minutes of inactivity and takes about a minute
+  to wake up on first connection. Open the link a minute before you play. It stays awake while anyone has the game open. For a party game where someone opens it right before
   playing, this is acceptable.
 
 ---

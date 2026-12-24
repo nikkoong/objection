@@ -1,5 +1,8 @@
 # Edge Cases & Production Hardening Audit
 
+> This audit covers the earlier version of the game. The rules and server code have
+> since been rewritten; `server/test/` checks the current behaviour.
+
 This document catalogs every meaningful edge case in the core game loop, the fix
 status, and what is still outstanding if you want to go further.
 
